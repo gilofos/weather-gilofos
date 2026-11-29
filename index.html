@@ -10,8 +10,6 @@
     </script>
 
     <meta charset="UTF-8">
-  
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ΜΕΤΕΩΡΟΛΟΓΙΚΟΣ ΣΤΑΘΜΟΣ ΓΗΛΟΦΟΥ</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -56,18 +54,18 @@
                     <div class="text-center md:text-left">
                         <div id="temp-main" class="text-7xl md:text-8xl font-black tracking-tighter leading-none temp-text">--°</div>
                         <div id="weather-alert" class="hidden text-red-600 font-black animate-pulse text-center mb-2">
-    ⚠️ ΚΑΚΟΚΑΙΡΙΑ
-</div>
+                            ⚠️ ΚΑΚΟΚΑΙΡΙΑ
+                        </div>
                         <div class="flex gap-4 font-bold text-xl mt-1">
-    <span class="text-red-500">▲ <span id="t-max">--</span>°</span>
-    <span class="text-blue-400">▼ <span id="t-min">--</span>°</span>
-      <div class="text-yellow-400 font-black text-sm mt-2 uppercase tracking-tighter">
-    ΑΙΣΘΗΣΗ: <span id="feels-val">--</span>°
-</div>                      
-</div>
+                            <span class="text-red-500">▲ <span id="t-max">--</span>°</span>
+                            <span class="text-blue-400">▼ <span id="t-min">--</span>°</span>
+                            <div class="text-yellow-400 font-black text-sm mt-2 uppercase tracking-tighter">
+                                ΑΙΣΘΗΣΗ: <span id="feels-val">--</span>°
+                            </div>
+                        </div>
                         <div id="date-main" class="text-blue-200 font-bold uppercase text-[10px] mt-2 tracking-widest bg-blue-500/20 px-4 py-1 rounded-full w-fit mx-auto md:mx-0">--</div>
                         <div class="flex flex-row md:flex-col gap-4 md:gap-1 mt-4 justify-center md:justify-start">
-                             <div class="flex items-center gap-2 text-[10px] md:text-[11px] font-black text-orange-300 tracking-wider uppercase">
+                            <div class="flex items-center gap-2 text-[10px] md:text-[11px] font-black text-orange-300 tracking-wider uppercase">
                                 <i class="fa-solid fa-sun text-orange-400"></i> <span class="hidden md:inline">ΑΝΑΤΟΛΗ:</span> <span id="sunrise-val" class="text-white">--:--</span>
                             </div>
                             <div class="flex items-center gap-2 text-[10px] md:text-[11px] font-black text-blue-300 tracking-wider uppercase">
@@ -87,15 +85,14 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             <div class="card p-6 md:p-7 text-center border-b-8 border-cyan-500">
-    <p class="text-[10px] font-black text-cyan-400 tracking-[0.3em] mb-2 uppercase">ΥΓΡΑΣΙΑ</p>
-    <h3 id="hum-val" class="text-4xl font-black">--% <span id="hum-trend" class="text-2xl ml-1"></span></h3>
-    
-    <div class="mt-4 pt-2 border-t border-white/5">
-        <p class="text-[8px] font-black text-white/40 tracking-[0.2em] uppercase">ΣΗΜΕΙΟ ΔΡΟΣΟΥ</p>
-<h4 id="dew-val" class="text-xl font-black text-cyan-200">--°C</h4>
-<div id="dew-status" class="text-[9px] font-black uppercase tracking-widest mt-1 italic text-slate-500">ΑΝΑΜΟΝΗ...</div>
-    </div>
-</div>
+                <p class="text-[10px] font-black text-cyan-400 tracking-[0.3em] mb-2 uppercase">ΥΓΡΑΣΙΑ</p>
+                <h3 id="hum-val" class="text-4xl font-black">--% <span id="hum-trend" class="text-2xl ml-1"></span></h3>
+                <div class="mt-4 pt-2 border-t border-white/5">
+                    <p class="text-[8px] font-black text-white/40 tracking-[0.2em] uppercase">ΣΗΜΕΙΟ ΔΡΟΣΟΥ</p>
+                    <h4 id="dew-val" class="text-xl font-black text-cyan-200">--°C</h4>
+                    <div id="dew-status" class="text-[9px] font-black uppercase tracking-widest mt-1 italic text-slate-500">ΑΝΑΜΟΝΗ...</div>
+                </div>
+            </div>
             <div class="card p-6 md:p-7 text-center border-b-8 border-emerald-500">
                 <p class="text-[10px] font-black text-emerald-400 tracking-[0.3em] mb-2 uppercase">ΠΙΕΣΗ (hPa)</p>
                 <h3 id="pres-val" class="text-3xl font-black mt-1">----</h3>
@@ -103,7 +100,7 @@
             <div class="card p-6 md:p-7 text-center border-b-8 border-yellow-500">
                 <p class="text-[10px] font-black text-yellow-400 tracking-[0.3em] mb-2 uppercase italic">ΣΕΛΗΝΗ</p>
                 <div class="h-[80px] flex items-center justify-center">
-                   <img id="moon-pic" src="moon0.png" style="width:70px; height:auto; background-color: #000000 !important; border: none !important;">
+                    <img id="moon-pic" src="moon0.png" style="width:70px; height:auto; background-color: #000000 !important; border: none !important;">
                 </div>
                 <p id="moon-name" class="text-[10px] font-bold text-white/50 uppercase">--</p>
             </div>
@@ -123,14 +120,16 @@
             <h4 class="text-center text-[10px] md:text-[12px] font-black text-white/40 tracking-[0.3em] md:tracking-[0.5em] mb-6 md:mb-10 uppercase italic">ΤΑΣΗ ΘΕΡΜΟΚΡΑΣΙΑΣ & ΠΡΟΓΝΩΣΗ (24ΩΡΟ)</h4>
             <div class="relative h-[300px] md:h-[400px]"><canvas id="tempChart"></canvas></div>
         </div>
-<div class="mb-6 relative text-center">
-    <h4 class="text-center text-[10px] md:text-[12px] font-black text-white/40 tracking-[0.3em] mb-4 uppercase italic">ΣΥΝΘΗΚΕΣ ΒΟΥΝΟΥ</h4>
-    <div style="position: relative; display: inline-block; width: 100%; max-width: 800px;">
-        <img src="vouno_conditions.jpg" style="width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
-        <div id="vouno-temp" style="position: absolute; top: 30%; right: 12%; color: white; font-size: clamp(30px, 8vw, 60px); font-weight: 900; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">--°C</div>
-        <div id="vouno-status" style="position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); width: 90%; color: white; font-weight: bold; font-size: clamp(14px, 4vw, 22px); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 10px black;">...</div>
-    </div>
-</div>
+
+        <div class="mb-6 relative text-center">
+            <h4 class="text-center text-[10px] md:text-[12px] font-black text-white/40 tracking-[0.3em] mb-4 uppercase italic">ΣΥΝΘΗΚΕΣ ΒΟΥΝΟΥ</h4>
+            <div style="position: relative; display: inline-block; width: 100%; max-width: 800px;">
+                <img src="vouno_conditions.jpg" style="width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                <div id="vouno-temp" style="position: absolute; top: 30%; right: 12%; color: white; font-size: clamp(30px, 8vw, 60px); font-weight: 900; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">--°C</div>
+                <div id="vouno-status" style="position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); width: 90%; color: white; font-weight: bold; font-size: clamp(14px, 4vw, 22px); text-transform: uppercase; letter-spacing: 1px; text-shadow: 2px 2px 10px black;">...</div>
+            </div>
+        </div>
+
         <div class="card p-4 md:p-8">
             <h4 class="text-center text-[10px] md:text-[12px] font-black text-white/40 tracking-[0.3em] md:tracking-[0.5em] mb-6 md:mb-10 uppercase italic">ΠΡΟΓΝΩΣΗ ΕΠΟΜΕΝΩΝ ΗΜΕΡΩΝ</h4>
             <div id="forecast-container" class="grid grid-cols-2 sm:grid-cols-5 gap-4 md:gap-6"></div>
@@ -139,21 +138,76 @@
         <div class="card overflow-hidden border-4 border-white/5 shadow-2xl h-[400px] md:h-[500px] relative">
             <iframe src="https://www.kairosradar.gr/rantar-kairou?loop=true" width="100%" height="700" frameborder="0" style="position: absolute; top: -120px; border:0;"></iframe>
         </div>
+
         <div style="text-align:center; margin: 25px 0;">
-    <a href="https://www.meteociel.fr/cartes_obs/gens_display.php?lat=39.8523&lon=21.7965&endpoint=1&ext=1" 
-       target="_blank" 
-       style="color: #FFD700; text-decoration: none; font-weight: 900; font-size: 18px; border: 3px solid #FFD700; padding: 12px 20px; border-radius: 15px; background-color: rgba(255, 215, 0, 0.1); display: inline-block; text-transform: uppercase;">
-       <i class="fa-solid fa-chart-line mr-2"></i> ΠΑΤΗΣΤΕ ΕΔΩ ΝΑ ΔΕΙΤΕ ΤΑ ΜΟΝΤΕΛΑ ΠΡΟΒΛΕΨΗΣ
-    </a>
-</div>
-     <div id="model-forecast-box" class="card p-4 text-center border-l-8 border-yellow-500 mb-6">
+            <a href="https://www.meteociel.fr/cartes_obs/gens_display.php?lat=39.8523&lon=21.7965&endpoint=1&ext=1"
+               target="_blank"
+               style="color: #FFD700; text-decoration: none; font-weight: 900; font-size: 18px; border: 3px solid #FFD700; padding: 12px 20px; border-radius: 15px; background-color: rgba(255, 215, 0, 0.1); display: inline-block; text-transform: uppercase;">
+               <i class="fa-solid fa-chart-line mr-2"></i> ΠΑΤΗΣΤΕ ΕΔΩ ΝΑ ΔΕΙΤΕ ΤΑ ΜΟΝΤΕΛΑ ΠΡΟΒΛΕΨΗΣ
+            </a>
+        </div>
+
+        <div id="model-forecast-box" class="card p-4 text-center border-l-8 border-yellow-500 mb-6">
             <p class="text-[10px] font-black text-yellow-500 tracking-[0.3em] mb-2 uppercase">GFS, ECMWF & ICON (DWD Open Data)</p>
             <h3 class="text-lg md:text-xl font-black text-white italic uppercase">ΠΡΟΓΝΩΣΗ ΕΠΟΜΕΝΩΝ ΗΜΕΡΩΝ ΒΑΣΕΙ ΜΟΝΤΕΛΩΝ GFS, ECMWF & ICON (DWD): <span id="model-forecast-val">Φόρτωση...</span></h3>
-        </div>   
+        </div>
+
         <div class="text-center text-[11px] text-white/20 font-bold uppercase tracking-[0.6em] pb-10">
             τελευταία ενημέρωση: <span id="update-time" class="text-blue-400">--:--:--</span>
         </div>
     </div>
+
+    <div class="card p-4 md:p-6 mt-6 bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl shadow-2xl max-w-6xl mx-auto">
+        <h4 class="text-center text-[10px] md:text-[12px] font-black text-blue-400 tracking-[0.3em] mb-4 uppercase italic">
+            ΔΙΚΤΥΟ ΜΕΤΕΩΡΟΛΟΓΙΚΩΝ ΔΕΔΟΜΕΝΩΝ ΠΕΡΙΟΧΗΣ
+        </h4>
+
+        <div class="relative inline-block w-full overflow-hidden rounded-xl border-2 border-white/5 shadow-inner">
+            <img src="map_ghilofos.png" alt="Χάρτης Καιρού" class="w-full h-auto block">
+
+            <div class="absolute flex flex-col items-center" style="top: 12%; left: 70%; transform: translate(-50%, -50%);">
+                <span id="map-icon-deskati" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
+                <span id="map-temp-deskati" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
+            </div>
+
+            <div class="absolute flex flex-col items-center" style="top: 33%; left: 40%; transform: translate(-50%, -50%);">
+                <span id="map-icon-paraskevi" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
+                <span id="map-temp-paraskevi" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
+            </div>
+
+            <div class="absolute flex flex-col items-center" style="top: 50%; left: 72%; transform: translate(-50%, -50%);">
+                <span id="map-icon-dasochori" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
+                <span id="map-temp-dasochori" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
+            </div>
+
+            <div class="absolute flex flex-col items-center" style="top: 90%; left: 58%; transform: translate(-50%, -50%);">
+                <span id="map-icon-foteino" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
+                <span id="map-temp-foteino" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
+            </div>
+
+            <div class="absolute flex flex-col items-center" style="top: 85%; left: 20%; transform: translate(-50%, -50%);">
+                <span id="map-icon-kerasoula" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
+                <span id="map-temp-kerasoula" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
+            </div>
+
+            <div class="absolute flex flex-col items-center" style="top: 90%; left: 87%; transform: translate(-50%, -50%);">
+                <span id="map-icon-mavreli" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
+                <span id="map-temp-mavreli" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="assistant-btn" onclick="speakWeather()" style="position: fixed; bottom: 20px; right: 20px; width: 80px; height: 80px; cursor: pointer; z-index: 1000; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));">
+        <img src="assistant_logo.jpg" style="width:100%; border-radius:15px;" alt="">
+    </div>
+
+    <div style="text-align: center; margin-top: 30px; padding: 15px; font-family: 'Segoe UI', Arial, sans-serif; color: #444; border-top: 2px solid #007bff; background: rgba(255,255,255,0.7);">
+        <p style="margin: 0; font-size: 0.9em; text-transform: uppercase;">Μετεωρολογικός Σταθμός Γηλόφου</p>
+        <p style="margin: 5px 0 0 0; font-size: 1.2em; color: #000;"><strong>Developed by Achilleas Kotsiras</strong></p>
+    </div>
+    <p style="text-align: center; color: #888; font-size: 0.85em; margin-top: 5px;">
+        Τα δεδομένα επεξεργάζονται με αλγόριθμους Python βάσει του μοντέλου ICON (DWD Open Data)
+    </p>
 
     <script>
         Chart.register(ChartDataLabels);
@@ -164,8 +218,8 @@
             document.getElementById('date-main').innerText = now.toLocaleDateString('el-GR', {weekday:'long', day:'numeric', month:'long'}).toUpperCase();
         }
 
-       function updateMoon() {
-            const lp = 2551443; 
+        function updateMoon() {
+            const lp = 2551443;
             const now = new Date();
             const new_moon = new Date(1970, 0, 7, 20, 35, 0);
             const phase = ((now.getTime() - new_moon.getTime()) / 1000) % lp;
@@ -179,7 +233,7 @@
             else if (res < 21) { name = "ΦΘΙΝΩΝ Αμφίκυρτος"; img = "moon5.png"; }
             else if (res < 24) { name = "ΤΕΛΕΥΤΑΙΟ ΤΕΤΑΡΤΟ"; img = "moon6.png"; }
             else { name = "ΦΘΙΝΩΝ Μηνίσκος"; img = "moon7.png"; }
-            
+
             const mImg = document.getElementById('moon-pic');
             if (mImg) {
                 mImg.src = img;
@@ -187,9 +241,9 @@
             }
             document.getElementById('moon-name').innerText = name;
         }
+
         function getWeatherIcon(code, isDay) {
-    const isNight = isDay === 0 || isDay === "0";
-       
+            const isNight = isDay === 0 || isDay === "0";
             if (code === 0) return isNight ? '🌙' : '☀️';
             if (code === 1) return isNight ? '☁️🌙' : '🌤️';
             if (code === 2) return isNight ? '☁️🌙' : '⛅';
@@ -201,20 +255,36 @@
             return '⛈️';
         }
 
+        function resolveSnowfallStatus(currentStatus, tempC, dewPointC, rainMm, weatherCode) {
+            const snowCodes = [71, 73, 75, 77, 85, 86];
+            const t = parseFloat(tempC);
+            const dp = parseFloat(dewPointC);
+            const r = parseFloat(rainMm) || 0;
+            const code = parseInt(weatherCode, 10);
+
+            const hasSnowCode = snowCodes.includes(code);
+            const hasColdTemp = (!isNaN(t) && t <= 1.5) || (!isNaN(dp) && dp <= 0.5);
+            const hasPrecip = r > 0.05 || hasSnowCode;
+
+            if (hasPrecip && (hasSnowCode || hasColdTemp)) {
+                return "ΧΙΟΝΟΠΤΩΣΗ";
+            }
+            return currentStatus;
+        }
+
         async function loadData() {
             try {
                 const res = await fetch('data.json?nocache=' + new Date().getTime());
                 const data = await res.json();
-                
+
                 document.getElementById('temp-main').innerText = data.temperature + "°";
                 document.getElementById('t-max').innerText = data.temp_max;
-document.getElementById('t-min').innerText = data.temp_min;
+                document.getElementById('t-min').innerText = data.temp_min;
                 document.getElementById('feels-val').innerText = data.feels_like;
                 document.getElementById('hum-val').innerText = data.humidity + "%";
-               
-      document.getElementById('model-forecast-val').innerText = data.model_forecast;
+                document.getElementById('model-forecast-val').innerText = data.model_forecast;
                 document.getElementById('dew-val').innerText = data.dew_point + "°C";
-                // ΕΞΥΠΝΗ ΛΕΖΑΝΤΑ ΓΗΛΟΦΟΥ
+
                 const dVal = parseFloat(data.dew_point);
                 const tVal = parseFloat(data.temperature);
                 const diff = Math.abs(tVal - dVal);
@@ -232,21 +302,28 @@ document.getElementById('t-min').innerText = data.temp_min;
                         dStat.className = "text-[9px] font-bold text-slate-500 mt-1 uppercase";
                     }
                 }
-                // Τάση Πίεσης
-                document.getElementById('vouno-temp').innerText = data.peak_temp + "°C";
-document.getElementById('vouno-status').innerText = data.peak_status;
-                let trendIcon = " →";
-                if (data.status && data.status.includes("ΕΠΙΔΕΙΝΩΣΗ")) trendIcon = " ↓"; 
-               if (data.status && (data.status.includes("ΑΙΘΡΙΟΣ") || data.status.includes("ΞΑΣΤΕΡΙΑ"))) trendIcon = " ↑"; 
-document.getElementById('pres-val').innerText = data.pressure + " hPa" + trendIcon;
-const alertDiv = document.getElementById('weather-alert');
-if (parseFloat(data.pressure) < 1004) {
-    alertDiv.classList.remove('hidden');
-} else {
-    alertDiv.classList.add('hidden');
-}
 
-                // ΔΙΟΡΘΩΣΗ ΑΝΕΜΟΥ & ΡΙΠΗΣ [cite: 2026-02-14]
+                document.getElementById('vouno-temp').innerText = data.peak_temp + "°C";
+                document.getElementById('vouno-status').innerText = resolveSnowfallStatus(
+                    data.peak_status,
+                    data.peak_temp,
+                    data.dew_point,
+                    data.rain,
+                    data.weather_code
+                );
+
+                let trendIcon = " →";
+                if (data.status && data.status.includes("ΕΠΙΔΕΙΝΩΣΗ")) trendIcon = " ↓";
+                if (data.status && (data.status.includes("ΑΙΘΡΙΟΣ") || data.status.includes("ΞΑΣΤΕΡΙΑ"))) trendIcon = " ↑";
+                document.getElementById('pres-val').innerText = data.pressure + " hPa" + trendIcon;
+
+                const alertDiv = document.getElementById('weather-alert');
+                if (parseFloat(data.pressure) < 1004) {
+                    alertDiv.classList.remove('hidden');
+                } else {
+                    alertDiv.classList.add('hidden');
+                }
+
                 document.getElementById('wind-val').innerHTML = `
                     <div class="flex items-center justify-between px-1 h-[95px] w-full">
                         <div class="text-left leading-tight">
@@ -259,19 +336,25 @@ if (parseFloat(data.pressure) < 1004) {
                         </div>
                     </div>`;
 
-                document.getElementById('rain-val').innerText = data.rain;     
+                document.getElementById('rain-val').innerText = data.rain;
                 if (data.last_update) document.getElementById('update-time').innerText = data.last_update;
 
-                // ΔΙΟΡΘΩΣΗ STATUS (ΑΣΤΕΡΟΣ -> ΞΑΣΤΕΡΙΑ.ΑΙΘΡΙΟΣ) [cite: 2026-02-14]
                 let statusFinal = data.status || "ΚΑΛΕΣ ΣΥΝΘΗΚΕΣ";
                 if (statusFinal.toUpperCase() === "ΑΣΤΕΡΟΣ") {
                     statusFinal = "ΞΑΣΤΕΡΙΑ.ΑΙΘΡΙΟΣ";
                 }
+                statusFinal = resolveSnowfallStatus(
+                    statusFinal,
+                    data.temperature,
+                    data.dew_point,
+                    data.rain,
+                    data.weather_code
+                );
 
-               const alertBox = document.getElementById('alert-box');
+                const alertBox = document.getElementById('alert-box');
                 alertBox.innerText = statusFinal;
 
-                if (statusFinal.includes("ΚΑΚΟΚΑΙΡΙΑ")) {
+                if (statusFinal.includes("ΚΑΚΟΚΑΙΡΙΑ") || statusFinal.includes("ΧΙΟΝΟΠΤΩΣΗ")) {
                     alertBox.className = "mt-4 text-xl md:text-2xl font-black tracking-widest uppercase alert-pulse";
                 } else {
                     alertBox.className = "mt-4 text-xl md:text-2xl font-black tracking-widest uppercase text-yellow-400 italic";
@@ -288,11 +371,11 @@ if (parseFloat(data.pressure) < 1004) {
                 const data = await res.json();
                 if (data.daily.sunrise[0]) document.getElementById('sunrise-val').innerText = data.daily.sunrise[0].split('T')[1];
                 if (data.daily.sunset[0]) document.getElementById('sunset-val').innerText = data.daily.sunset[0].split('T')[1];
-                
+
                 const hours = data.hourly.time.slice(0, 24).map(t => t.split('T')[1]);
                 const temps = data.hourly.temperature_2m.slice(0, 24);
                 const codes = data.hourly.weathercode.slice(0, 24);
-                
+
                 const ctx = document.getElementById('tempChart').getContext('2d');
                 if(window.myChart) window.myChart.destroy();
                 window.myChart = new Chart(ctx, {
@@ -313,7 +396,7 @@ if (parseFloat(data.pressure) < 1004) {
                         responsive: true, maintainAspectRatio: false,
                         plugins: { legend: { display: false }, datalabels: {
                             display: true, align: 'top', offset: 10,
-                           formatter: (value, ctx) => getWeatherIcon(codes[ctx.dataIndex], (parseInt(hours[ctx.dataIndex]) >= 7 && parseInt(hours[ctx.dataIndex]) < 18 ? 1 : 0)),
+                            formatter: (value, ctx) => getWeatherIcon(codes[ctx.dataIndex], (parseInt(hours[ctx.dataIndex]) >= 7 && parseInt(hours[ctx.dataIndex]) < 18 ? 1 : 0)),
                             font: { size: window.innerWidth < 640 ? 14 : 18 }, color: '#ffffff'
                         }},
                         scales: { x: { grid: { display: false }, ticks: { color: '#64748b', maxRotation: 0, font: { size: 10 } } }, y: {grace: '25%', ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.05)' } } }
@@ -335,172 +418,106 @@ if (parseFloat(data.pressure) < 1004) {
             } catch(e) { console.error(e); }
         }
 
+        async function updateMapSpots() {
+            const spots = [
+                { id: 'deskati', lat: 39.92, lon: 21.80 },
+                { id: 'paraskevi', lat: 39.89, lon: 21.77 },
+                { id: 'dasochori', lat: 39.85, lon: 21.82 },
+                { id: 'foteino', lat: 39.88, lon: 21.86 },
+                { id: 'mavreli', lat: 39.84, lon: 21.73 },
+                { id: 'kerasoula', lat: 39.81, lon: 21.78 }
+            ];
+
+            for (const spot of spots) {
+                try {
+                    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&current=temperature_2m,weather_code&timezone=auto`);
+                    const data = await res.json();
+                    currentWeatherData = data.current;
+                    const tempEl = document.getElementById(`map-temp-${spot.id}`);
+                    const iconEl = document.getElementById(`map-icon-${spot.id}`);
+
+                    if(tempEl) tempEl.innerText = Math.round(data.current.temperature_2m) + "°C";
+                    if(iconEl && typeof getWeatherIcon === "function") {
+                        const mapHour = new Date().getHours();
+                        const mapIsDay = (mapHour >= 7 && mapHour < 18) ? 1 : 0;
+                        iconEl.innerText = getWeatherIcon(data.current.weather_code, mapIsDay);
+                    } else if(iconEl) {
+                        iconEl.innerText = "🌤️";
+                    }
+                } catch(e) { console.log("Error logic: " + spot.id); }
+            }
+        }
+
+        let currentWeatherData = {};
+
+        function speakWeather() {
+            window.speechSynthesis.cancel();
+            const info = document.body.innerText;
+            const τωρα = new Date();
+            const μερες = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
+            const μηνες = ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'];
+
+            const toFemale = (numStr) => {
+                if (!numStr) return "---";
+                return numStr.split(/[.,]/).map(p => {
+                    let n = p.trim();
+                    if (n === "1" || n === "01") return "μία";
+                    if (n === "3" || n === "03") return "τρεις";
+                    if (n === "4" || n === "04") return "τέσσερις";
+                    if (n === "13") return "δεκατρείς";
+                    if (n === "14") return "δεκατέσσερις";
+                    return n;
+                }).join(' κόμμα ');
+            };
+
+            const getVal = (regex, female = false) => {
+                const m = info.match(regex);
+                if (!m || !m[1]) return "---";
+                let clean = m[1].replace('.', ',');
+                return female ? toFemale(clean) : clean.replace(',', ' κόμμα ');
+            };
+
+            const t = getVal(/(-?\d+[\.,]\d+|\d+)\s*°/, true);
+            const h = getVal(/(\d+)\s*%/);
+            const w = getVal(/(\d+[\.,]\d+|\d+)\s*(km\/h|χλμ)/i);
+            const p = getVal(/(\d{4}[\.,]\d+|\d{4})\s*(hPa|mb)/i);
+
+            let ωραRaw = τωρα.getHours();
+            let λεπταRaw = τωρα.getMinutes();
+            let lekshOra = toFemale(String(ωραRaw > 12 ? ωραRaw - 12 : (ωραRaw === 0 ? 12 : ωραRaw)));
+            let lekshLepta = (λεπταRaw === 0) ? "ακριβώς" : toFemale(String(λεπταRaw));
+
+            let periodos = (ωραRaw >= 12 && ωραRaw < 15) ? "το μεσημέρι" : (ωραRaw >= 15 && ωραRaw < 20 ? "το απόγευμα" : (ωραRaw >= 4 && ωραRaw < 12 ? "το πρωί" : (ωραRaw >= 0 && ωραRaw < 4 ? "τα ξημερώματα" : "το βράδυ")));
+
+            const text = `Γεια σας από το Γήλοφο Δεσκάτης Γρεβενών. Σήμερα είναι ${μερες[τωρα.getDay()]}, ${τωρα.getDate()} ${μηνες[τωρα.getMonth()]} του ${τωρα.getFullYear()}. Η ώρα είναι ${lekshOra} και ${lekshLepta} ${periodos}. Στον Γήλοφο οι συνθήκες είναι ${document.getElementById('alert-box').innerText.toLowerCase()}. Η θερμοκρασία είναι ${t} βαθμοί Κελσίου. Η υγρασία είναι ${h} τοις εκατό. Η ατμοσφαιρική πίεση είναι ${p} έκτο πα-σκάλ. Ο άνεμος πνέει με ${w} χιλιόμετρα την ώρα. Η πρόγνωση δείχνει ${info.match(/ΠΡΟΓΝΩΣΗ.*?:\s*(.*)/i)?.[1].toLowerCase() || "καλό καιρό"}. Μπορείτε να βλέπετε την εξέλιξη του καιρού στη ζωντανή δορυφορική εικόνα και στον τοπικό χάρτη με τα γύρω χωριά. Καλή συνέχεια !`;
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'el-GR';
+            msg.rate = 0.85;
+
+            const startSpeaking = () => {
+                const voices = window.speechSynthesis.getVoices();
+                const greekVoice = voices.find(v => v.lang.includes('el'));
+                if (greekVoice) msg.voice = greekVoice;
+                setTimeout(() => { window.speechSynthesis.speak(msg); }, 600);
+            };
+
+            if (window.speechSynthesis.getVoices().length !== 0) startSpeaking();
+            else window.speechSynthesis.onvoiceschanged = startSpeaking;
+        }
+
+        document.body.insertAdjacentHTML('beforeend', `
+            <div id="weather-assistant" onclick="speakWeather()" style="position:fixed; bottom:20px; right:20px; width:180px; cursor:pointer; z-index:9999; transition: transform 0.3s;">
+                <img src="assistant_robot.png" style="width:100%; filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.4));">
+            </div>
+            <style> #weather-assistant:hover { transform: scale(1.1); } #weather-assistant:active { transform: scale(0.9); } </style>
+        `);
+
         setInterval(updateClock, 1000);
         setInterval(loadData, 60000);
+        setInterval(updateMapSpots, 600000);
         updateClock();
         loadData();
+        updateMapSpots();
     </script>
- <div class="card p-4 md:p-6 mt-6 bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl shadow-2xl">
-    <h4 class="text-center text-[10px] md:text-[12px] font-black text-blue-400 tracking-[0.3em] mb-4 uppercase italic">
-        ΔΙΚΤΥΟ ΜΕΤΕΩΡΟΛΟΓΙΚΩΝ ΔΕΔΟΜΕΝΩΝ ΠΕΡΙΟΧΗΣ
-    </h4>
-    
-    <div class="relative inline-block w-full overflow-hidden rounded-xl border-2 border-white/5 shadow-inner">
-        <img src="map_ghilofos.png" alt="Χάρτης Καιρού" class="w-full h-auto block">
-
-        <div class="absolute flex flex-col items-center" style="top: 12%; left: 70%; transform: translate(-50%, -50%);">
-            <span id="map-icon-deskati" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
-            <span id="map-temp-deskati" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
-        </div>
-
-        <div class="absolute flex flex-col items-center" style="top: 33%; left: 40%; transform: translate(-50%, -50%);">
-            <span id="map-icon-paraskevi" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
-            <span id="map-temp-paraskevi" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
-        </div>
-
-        <div class="absolute flex flex-col items-center" style="top: 50%; left: 72%; transform: translate(-50%, -50%);">
-            <span id="map-icon-dasochori" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
-            <span id="map-temp-dasochori" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
-        </div>
-
-        <div class="absolute flex flex-col items-center" style="top: 90%; left: 58%; transform: translate(-50%, -50%);">
-            <span id="map-icon-foteino" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
-            <span id="map-temp-foteino" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
-        </div>
-
-        <div class="absolute flex flex-col items-center" style="top: 85%; left: 20%; transform: translate(-50%, -50%);">
-            <span id="map-icon-kerasoula" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
-            <span id="map-temp-kerasoula" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
-        </div>
-
-        <div class="absolute flex flex-col items-center" style="top: 90%; left: 87%; transform: translate(-50%, -50%);">
-            <span id="map-icon-mavreli" class="text-2xl md:text-6xl filter drop-shadow(0 0 8px rgba(0,0,0,0.8))">--</span>
-            <span id="map-temp-mavreli" class="text-[#ff0000] font-[900] text-sm md:text-3xl drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">--°C</span>
-        </div>
-    </div>
-</div>
-
-<script>
-    async function updateMapSpots() {
-        const spots = [
-            { id: 'deskati', lat: 39.92, lon: 21.80 },
-            { id: 'paraskevi', lat: 39.89, lon: 21.77 },
-            { id: 'dasochori', lat: 39.85, lon: 21.82 },
-            { id: 'foteino', lat: 39.88, lon: 21.86 },
-            { id: 'mavreli', lat: 39.84, lon: 21.73 },
-            { id: 'kerasoula', lat: 39.81, lon: 21.78 }
-        ];
-
-        for (const spot of spots) {
-            try {
-                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&current=temperature_2m,weather_code&timezone=auto`);
-                const data = await res.json();
-                currentWeatherData = data.current;
-                const tempEl = document.getElementById(`map-temp-${spot.id}`);
-                const iconEl = document.getElementById(`map-icon-${spot.id}`);
-                
-                if(tempEl) tempEl.innerText = Math.round(data.current.temperature_2m) + "°C";
-                if(iconEl && typeof getWeatherIcon === "function") {
-                   const mapHour = new Date().getHours();
-const mapIsDay = (mapHour >= 7 && mapHour < 18) ? 1 : 0;
-iconEl.innerText = getWeatherIcon(data.current.weather_code, mapIsDay);
-                } else if(iconEl) {
-                    iconEl.innerText = "🌤️"; 
-                }
-            } catch(e) { console.log("Error logic: " + spot.id); }
-        }
-    }
-    updateMapSpots();
-    setInterval(updateMapSpots, 600000);
-    let currentWeatherData = {}; 
-
-function speakWeather() {
-    window.speechSynthesis.cancel();
-    const info = document.body.innerText;
-    const τωρα = new Date();
-    const μερες = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
-    const μηνες = ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'];
-    
-    const toFemale = (numStr) => {
-        if (!numStr) return "---";
-        return numStr.split(/[.,]/).map(p => {
-            let n = p.trim();
-            if (n === "1" || n === "01") return "μία";
-            if (n === "3" || n === "03") return "τρεις";
-            if (n === "4" || n === "04") return "τέσσερις";
-            if (n === "13") return "δεκατρείς";
-            if (n === "14") return "δεκατέσσερις";
-            return n;
-        }).join(' κόμμα ');
-    };
-
-    const getVal = (regex, female = false) => {
-        const m = info.match(regex);
-        if (!m || !m[1]) return "---";
-        let clean = m[1].replace('.', ',');
-        return female ? toFemale(clean) : clean.replace(',', ' κόμμα ');
-    };
-
-    const t = getVal(/(-?\d+[\.,]\d+|\d+)\s*°/, true);
-    const h = getVal(/(\d+)\s*%/);
-    const w = getVal(/(\d+[\.,]\d+|\d+)\s*(km\/h|χλμ)/i);
-    const p = getVal(/(\d{4}[\.,]\d+|\d{4})\s*(hPa|mb)/i);
-
-    let ωραRaw = τωρα.getHours();
-    let λεπταRaw = τωρα.getMinutes();
-    let lekshOra = toFemale(String(ωραRaw > 12 ? ωραRaw - 12 : (ωραRaw === 0 ? 12 : ωραRaw)));
-    let lekshLepta = (λεπταRaw === 0) ? "ακριβώς" : toFemale(String(λεπταRaw));
-    
-    let periodos = (ωραRaw >= 12 && ωραRaw < 15) ? "το μεσημέρι" : (ωραRaw >= 15 && ωραRaw < 20 ? "το απόγευμα" : (ωραRaw >= 4 && ωραRaw < 12 ? "το πρωί" : (ωραRaw >= 0 && ωραRaw < 4 ? "τα ξημερώματα" : "το βράδυ")));
-
-   const skyMatch = info.match(/(ΗΛΙΟΦΑΝΕΙΑ|ΑΙΘΡΙΟΣ|ΞΑΣΤΕΡΙΑ|ΛΙΓΑ ΣΥΝΝΕΦΑ|ΑΡΑΙΗ ΣΥΝΝΕΦΙΑ|ΣΥΝΝΕΦΙΑ|ΚΑΤΑΙΓΙΔΑ|\bΒΡΟΧΗ\b)/i);
-    let sky = "καλές συνθήκες";
-    if (skyMatch) {
-        const s = skyMatch[0].toUpperCase();
-if (s === 'ΗΛΙΟΦΑΝΕΙΑ' || s === 'ΑΙΘΡΙΟΣ') sky = 'λιακάδα και καθαρό ουρανό';
-else if (s === 'ΛΙΓΑ ΣΥΝΝΕΦΑ') sky = 'λίγη συννεφιά';
-else if (s === 'ΣΥΝΝΕΦΙΑ' || s === 'ΝΕΦΕΛΩΔΗΣ') sky = 'συννεφιά';
-else if (s === 'ΒΡΟΧΗ') sky = 'βροχή';
-else sky = s.toLowerCase();
-    }
-
-    // ΚΑΘΑΡΟ ΚΕΙΜΕΝΟ ΧΩΡΙΣ ΤΕΛΕΙΕΣ ΣΤΗΝ ΑΡΧΗ
-    const text = `Γεια σας από το Γήλοφο Δεσκάτης Γρεβενών. Σήμερα είναι ${μερες[τωρα.getDay()]}, ${τωρα.getDate()} ${μηνες[τωρα.getMonth()]} του ${τωρα.getFullYear()}. Η ώρα είναι ${lekshOra} και ${lekshLepta} ${periodos}. Στον Γήλοφο οι συνθήκες είναι ${document.getElementById('alert-box').innerText.toLowerCase()}. Η θερμοκρασία είναι ${t} βαθμοί Κελσίου. Η υγρασία είναι ${h} τοις εκατό. Η ατμοσφαιρική πίεση είναι ${p} έκτο πα-σκάλ. Ο άνεμος πνέει με ${w} χιλιόμετρα την ώρα. Η πρόγνωση δείχνει ${info.match(/ΠΡΟΓΝΩΣΗ.*?:\s*(.*)/i)?.[1].toLowerCase() || "καλό καιρό"}. Μπορείτε να βλέπετε την εξέλιξη του καιρού στη ζωντανή δορυφορική εικόνα και στον τοπικό χάρτη με τα γύρω χωριά. Καλή συνέχεια !`;
-    const msg = new SpeechSynthesisUtterance(text);
-    msg.lang = 'el-GR';
-    msg.rate = 0.85;
-
-    const startSpeaking = () => {
-        const voices = window.speechSynthesis.getVoices();
-        const greekVoice = voices.find(v => v.lang.includes('el'));
-        if (greekVoice) msg.voice = greekVoice;
-        
-        // Η παύση γίνεται εδώ (600ms) για να μην τρώει το "Γεια σας" στο κινητό
-        setTimeout(() => { window.speechSynthesis.speak(msg); }, 600);
-    };
-
-    if (window.speechSynthesis.getVoices().length !== 0) startSpeaking();
-    else window.speechSynthesis.onvoiceschanged = startSpeaking;
-}
-
-document.body.insertAdjacentHTML('beforeend', `
-    <div id="weather-assistant" onclick="speakWeather()" style="position:fixed; bottom:20px; right:20px; width:180px; cursor:pointer; z-index:9999; transition: transform 0.3s;">
-        <img src="assistant_robot.png" style="width:100%; filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.4));">
-    </div>
-    <style> #weather-assistant:hover { transform: scale(1.1); } #weather-assistant:active { transform: scale(0.9); } </style>
-`);
-    </script>
-</body>
-</html>
-    <div id="assistant-btn" onclick="speakWeather()" style="position: fixed; bottom: 20px; right: 20px; width: 80px; height: 80px; cursor: pointer; z-index: 1000; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));">
-    <img src="assistant_logo.jpg" style="width:100%; border-radius:15px;" alt="">
-</div>
-    <div style="text-align: center; margin-top: 30px; padding: 15px; font-family: 'Segoe UI', Arial, sans-serif; color: #444; border-top: 2px solid #007bff; background: rgba(255,255,255,0.7);">
-        <p style="margin: 0; font-size: 0.9em; text-transform: uppercase;">Μετεωρολογικός Σταθμός Γηλόφου</p>
-        <p style="margin: 5px 0 0 0; font-size: 1.2em; color: #000;"><strong>Developed by Achilleas Kotsiras</strong></p>
-    </div>
-    <p style="text-align: center; color: #888; font-size: 0.85em; margin-top: 5px;">
-    Τα δεδομένα επεξεργάζονται με αλγόριθμους Python βάσει του μοντέλου ICON (DWD Open Data)
-</p>
 </body>
 </html>
