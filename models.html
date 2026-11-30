@@ -6,7 +6,6 @@
     <title>ΜΟΝΤΕΛΑ ΓΗΛΟΦΟΥ - 1050μ</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -64,11 +63,6 @@
     </div>
 
     <script>
-        if (window.ChartDataLabels) {
-            Chart.register(ChartDataLabels);
-            Chart.defaults.set('plugins.datalabels', { display: false });
-        }
-
         const LAT = 39.852131;
         const LON = 21.795313;
         const ELEV = 1050;
@@ -136,16 +130,20 @@
             const mName = MODEL_LABELS[currentModel] || currentModel;
             document.getElementById('chartMeta').textContent = `Μοντέλο: ${mName} · Βήμα 3h`;
 
+            let chartType = 'line';
             let datasets = [];
             let scales = {};
 
             if (currentView === 'temp_precip') {
+                chartType = 'bar';
                 document.getElementById('chartTitle').textContent = `${mName} — ΘΕΡΜΟΚΡΑΣΙΑ 1050μ & ΥΕΤΟΣ (mm)`;
                 datasets = [
                     {
+                        type: 'line',
                         label: 'Θερμοκρασία 1050μ (°C)',
                         data: indices.map(i => t2m[i] ?? null),
                         borderColor: '#facc15',
+                        backgroundColor: '#facc15',
                         borderWidth: 2.5,
                         pointRadius: 0,
                         tension: 0.25,
@@ -236,7 +234,7 @@
 
             if (chartInstance) chartInstance.destroy();
             chartInstance = new Chart(document.getElementById('mainDiagram'), {
-                type: 'line',
+                type: chartType,
                 data: { labels, datasets },
                 options: {
                     responsive: true,
