@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ΜΟΝΤΕΛΑ ΠΡΟΒΛΕΨΗΣ - ΓΗΛΟΦΟΣ 1050μ</title>
+    <script src="https://tailwindcss.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        body { background: #020617; color: white; font-family: 'Segoe UI', sans-serif; }
+        .card { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); border-radius: 1.5rem; border: 1px solid rgba(255,255,255,0.1); }
+        .model-btn { transition: all 0.2s; }
+        .model-btn.active { background: #eab308; color: #020617; border-color: #facc15; transform: scale(1.03); }
+    </style>
+</head>
+<body class="p-3 md:p-6 min-h-screen">
+    <div class="max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 bg-gradient-to-r from-blue-900 to-indigo-950 p-5 rounded-3xl border border-white/15 shadow-xl">
+            <div class="text-center md:text-left">
+                <h1 class="text-xl md:text-3xl font-black uppercase tracking-tight">ΜΟΝΤΕΛΑ ΠΡΟΒΛΕΨΗΣ ΚΑΙΡΟΥ</h1>
+                <p class="text-blue-300 font-bold text-xs md:text-sm uppercase tracking-widest mt-1">
+                    <i class="fa-solid fa-location-dot text-red-400"></i> ΠΛΑΤΕΙΑ ΓΗΛΟΦΟΥ (39.8521°N, 21.7953°E) &nbsp;|&nbsp;
+                    <i class="fa-solid fa-mountain-sun text-orange-400"></i> ΥΨΟΜΕΤΡΟ: 1050μ
+                </p>
+            </div>
+            <a href="index.html" class="bg-white/10 hover:bg-white/20 px-5 py-2.5 rounded-2xl font-black text-xs uppercase tracking-widest border border-white/20 transition">
+                <i class="fa-solid fa-arrow-left mr-2"></i> ΕΠΙΣΤΡΟΦΗ ΣΤΟΝ ΣΤΑΘΜΟ
+            </a>
+        </div>
+
+        <div class="card p-4 shadow-xl">
+            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3 text-center md:text-left">
+                <i class="fa-solid fa-sliders text-yellow-400 mr-1"></i> ΕΠΙΛΟΓΗ ΜΟΝΤΕΛΟΥ (ΠΑΤΗΣΤΕ ΓΙΑ ΠΡΟΒΟΛΗ):
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-2" id="model-buttons">
+                <button onclick="selectModel('ALL', this)" class="model-btn active px-4 py-2 rounded-xl font-black text-xs uppercase border border-white/20 bg-white/5">🌐 ΟΛΑ ΜΑΖΙ</button>
+                <button onclick="selectModel('ecmwf_ifs025', this)" class="model-btn px-4 py-2 rounded-xl font-black text-xs uppercase border border-red-500/40 bg-red-500/10 text-red-300">🔴 ECMWF</button>
+                <button onclick="selectModel('ecmwf_aifs025_single', this)" class="model-btn px-4 py-2 rounded-xl font-black text-xs uppercase border border-yellow-500/40 bg-yellow-500/10 text-yellow-300">🟡 AI (AIFS)</button>
+                <button onclick="selectModel('gfs_seamless', this)" class="model-btn px-4 py-2 rounded-xl font-black text-xs uppercase border border-sky-500/40 bg-sky-500/10 text-sky-300">🔵 GFS</button>
+                <button onclick="selectModel('icon_seamless', this)" class="model-btn px-4 py-2 rounded-xl font-black text-xs uppercase border border-emerald-500/40 bg-emerald-500/10 text-emerald-300">🟢 ICON</button>
+                <button onclick="selectModel('gem_seamless', this)" class="model-btn px-4 py-2 rounded-xl font-black text-xs uppercase border border-purple-500/40 bg-purple-500/10 text-purple-300">🟣 GEM</button>
+            </div>
+        </div>
+
+        <div class="card p-4 md:p-6 shadow-2xl">
+            <h2 class="text-sm md:text-lg font-black uppercase tracking-wider text-yellow-400 mb-3">
+                <i class="fa-solid fa-temperature-half mr-2"></i> ΘΕΡΜΟΚΡΑΣΙΑ ΣΤΟΝ ΓΗΛΟΦΟ (1050μ.) - 10 ΗΜΕΡΕΣ
+            </h2>
+            <div class="relative h-[320px] md:h-[380px] w-full"><canvas id="multiModelChart"></canvas></div>
+        </div>
+
+        <div class="card p-4 md:p-6 shadow-2xl">
+            <h2 class="text-sm md:text-lg font-black uppercase tracking-wider text-cyan-400 mb-3">
+                <i class="fa-solid fa-snowflake mr-2"></i> ΥΕΤΟΣ / ΧΙΟΝΟΠΤΩΣΗ (mm) - ΓΗΛΟΦΟΣ 1050μ.
+            </h2>
+            <div class="relative h-[230px] md:h-[270px] w-full"><canvas id="multiPrecipChart"></canvas></div>
+        </div>
+
+        <div class="card p-4 md:p-6 shadow-2xl">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                <h2 class="text-sm md:text-lg font-black uppercase tracking-wider text-orange-400">
+                    <i class="fa-solid fa-chart-line mr-2"></i> ENSEMBLES GEFS (31 ΣΕΝΑΡΙΑ) - 14 ΗΜΕΡΕΣ ΣΤΑ 1050μ.
+                </h2>
+                <div class="flex gap-4 text-xs font-bold">
+                    <span class="flex items-center gap-1.5"><span class="w-4 h-1 bg-red-500 inline-block"></span> ΜΕΣΟΣ ΟΡΟΣ</span>
+                    <span class="flex items-center gap-1.5"><span class="w-4 h-1 bg-white inline-block"></span> ΚΥΡΙΟ ΤΡΕΞΙΜΟ</span>
+                </div>
+            </div>
+            <div class="relative h-[300px] md:h-[360px] w-full"><canvas id="tempEnsembleChart"></canvas></div>
+        </div>
+    </div>
+    <script>
+        const LAT = 39.852131, LON = 21.795313, ELEV = 1050;
+        let tempChartInstance = null, precipChartInstance = null;
+        const modelsList = [
+            { key: 'ecmwf_ifs025', name: 'ECMWF (Ευρωπαϊκό)', color: '#ef4444' },
+            { key: 'ecmwf_aifs025_single', name: 'AI (ECMWF AIFS)', color: '#facc15' },
+            { key: 'gfs_seamless', name: 'GFS (Αμερικανικό)', color: '#38bdf8' },
+            { key: 'icon_seamless', name: 'ICON (Γερμανικό)', color: '#34d399' },
+            { key: 'gem_seamless', name: 'GEM (Καναδικό)', color: '#c084fc' }
+        ];
+
+        function selectModel(modelKey, btn) {
+            document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (!tempChartInstance || !precipChartInstance) return;
+            modelsList.forEach((m, index) => {
+                const show = (modelKey === 'ALL' || modelKey === m.key);
+                tempChartInstance.setDatasetVisibility(index, show);
+                precipChartInstance.setDatasetVisibility(index, show);
+            });
+            tempChartInstance.update();
+            precipChartInstance.update();
+        }
+
+        async function loadAllModels() {
+            const multiUrl = 'https://open-meteo.com' + LAT + '&longitude=' + LON + '&elevation=' + ELEV + '&hourly=temperature_2m,precipitation&models=ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless,icon_seamless,gem_seamless&forecast_days=10&timezone=auto';
+            try {
+                const res = await fetch(multiUrl);
+                const data = await res.json();
+                const h = data.hourly;
+                const idx = [], labels = [];
+                for (let i = 0; i < h.time.length; i += 3) {
+                    idx.push(i);
+                    const d = new Date(h.time[i]);
+                    labels.push(String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':00');
+                }
+
+                tempChartInstance = new Chart(document.getElementById('multiModelChart'), {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: modelsList.map(m => ({
+                            label: m.name,
+                            data: idx.map(i => h['temperature_2m_' + m.key] ? h['temperature_2m_' + m.key][i] : null),
+                            borderColor: m.color, borderWidth: 2.5, pointRadius: 0, tension: 0.3
+                        }))
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                        plugins: { legend: { labels: { color: '#fff', font: { weight: 'bold', size: 11 } } } },
+                        scales: {
+                            x: { ticks: { color: '#94a3b8', maxTicksLimit: 12, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            y: { ticks: { color: '#e2e8f0', callback: v => v + '°C' }, grid: { color: ctx => ctx.tick.value === 0 ? 'rgba(56, 189, 248, 0.9)' : 'rgba(255,255,255,0.08)', lineWidth: ctx => ctx.tick.value === 0 ? 2 : 1 } }
+                        }
+                    }
+                });
+
+                precipChartInstance = new Chart(document.getElementById('multiPrecipChart'), {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: modelsList.map(m => ({
+                            label: m.name,
+                            data: idx.map(i => h['precipitation_' + m.key] ? h['precipitation_' + m.key][i] : null),
+                            borderColor: m.color, backgroundColor: m.color + '25', borderWidth: 2, pointRadius: 0, fill: true, tension: 0.2
+                        }))
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                        plugins: { legend: { labels: { color: '#fff', font: { weight: 'bold', size: 11 } } } },
+                        scales: {
+                            x: { ticks: { color: '#94a3b8', maxTicksLimit: 12, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            y: { ticks: { color: '#e2e8f0', callback: v => v + ' mm' }, grid: { color: 'rgba(255,255,255,0.08)' }, min: 0 }
+                        }
+                    }
+                });
+            } catch (e) { console.error(e); }
+
+            const ensUrl = 'https://open-meteo.com' + LAT + '&longitude=' + LON + '&elevation=' + ELEV + '&hourly=temperature_2m&models=gfs_seamless&forecast_days=14&timezone=auto';
+            try {
+                const res = await fetch(ensUrl);
+                const data = await res.json();
+                const hourly = data.hourly;
+                const indices = [], labels = [];
+                for (let i = 0; i < hourly.time.length; i += 6) {
+                    indices.push(i);
+                    const d = new Date(hourly.time[i]);
+                    labels.push(String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':00');
+                }
+                const tempKeys = Object.keys(hourly).filter(k => k.startsWith('temperature_2m'));
+                const colors = ['#38bdf8', '#818cf8', '#c084fc', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#60a5fa'];
+                const meanTemp = indices.map(idx => {
+                    let sum = 0, count = 0;
+                    tempKeys.forEach(k => { if (hourly[k][idx] !== null) { sum += hourly[k][idx]; count++; } });
+                    return count ? +(sum / count).toFixed(1) : null;
+                });
+                const tempDatasets = tempKeys.map((key, i) => {
+                    const isControl = key === 'temperature_2m' || key.includes('member00');
+                    return {
+                        label: isControl ? 'Control' : 'Μέλος ' + i,
+                        data: indices.map(idx => hourly[key][idx]),
+                        borderColor: isControl ? '#ffffff' : colors[i % colors.length] + '66',
+                        borderWidth: isControl ? 2.5 : 1, pointRadius: 0, tension: 0.3
+                    };
+                });
+                tempDatasets.unshift({ label: 'Μέσος Όρος', data: meanTemp, borderColor: '#ef4444', borderWidth: 3.5, pointRadius: 0, tension: 0.3 });
+
+                new Chart(document.getElementById('tempEnsembleChart'), {
+                    type: 'line',
+                    data: { labels: labels, datasets: tempDatasets },
+                    options: {
+                        responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+                        scales: {
+                            x: { ticks: { color: '#94a3b8', maxTicksLimit: 14, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            y: { ticks: { color: '#e2e8f0', callback: v => v + '°C' }, grid: { color: ctx => ctx.tick.value === 0 ? 'rgba(56, 189, 248, 0.8)' : 'rgba(255,255,255,0.08)', lineWidth: ctx => ctx.tick.value === 0 ? 2 : 1 } }
+                        }
+                    }
+                });
+            } catch (e) { console.error(e); }
+        }
+        loadAllModels();
+    </script>
+</body>
+</html>
