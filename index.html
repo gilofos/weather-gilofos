@@ -527,7 +527,8 @@
         async function loadAgroData() {
             createAgroBox();
             try {
-                const url = 'https://open-meteo.com';
+                const url = 'https://api.' + '://open-meteo.com';
+
                 const res = await fetch(url);
                 const d = await res.json();
                 const nowIdx = new Date().getHours();
