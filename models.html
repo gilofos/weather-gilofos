@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ΜΟΝΤΕΛΑ ΠΡΟΒΛΕΨΗΣ - ΓΗΛΟΦΟΣ 1050μ</title>
-      <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         body { background: #020617; color: white; font-family: 'Segoe UI', sans-serif; }
@@ -71,9 +72,16 @@
             <div class="relative h-[300px] md:h-[360px] w-full"><canvas id="tempEnsembleChart"></canvas></div>
         </div>
     </div>
+
     <script>
+        if (window.ChartDataLabels) {
+            Chart.register(ChartDataLabels);
+            Chart.defaults.set('plugins.datalabels', { display: false });
+        }
+
         const LAT = 39.852131, LON = 21.795313, ELEV = 1050;
-        let tempChartInstance = null, precipChartInstance = null;
+        let tempChartInstance = null, precipChartInstance = null, ensChartInstance = null;
+
         const modelsList = [
             { key: 'ecmwf_ifs025', name: 'ECMWF (Ευρωπαϊκό)', color: '#ef4444' },
             { key: 'ecmwf_aifs025_single', name: 'AI (ECMWF AIFS)', color: '#facc15' },
@@ -81,6 +89,13 @@
             { key: 'icon_seamless', name: 'ICON (Γερμανικό)', color: '#34d399' },
             { key: 'gem_seamless', name: 'GEM (Καναδικό)', color: '#c084fc' }
         ];
+
+        function getSeries(hourly, prefix, modelKey) {
+            const exact = hourly[`${prefix}_${modelKey}`];
+            if (Array.isArray(exact)) return exact;
+            if (Array.isArray(hourly[prefix])) return hourly[prefix];
+            return [];
+        }
 
         function selectModel(modelKey, btn) {
             document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
@@ -96,50 +111,83 @@
         }
 
         async function loadAllModels() {
-            const multiUrl = 'https://open-meteo.com' + LAT + '&longitude=' + LON + '&elevation=' + ELEV + '&hourly=temperature_2m,precipitation&models=ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless,icon_seamless,gem_seamless&forecast_days=10&timezone=auto';
+            const multiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&elevation=${ELEV}&hourly=temperature_2m,precipitation&models=ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless,icon_seamless,gem_seamless&forecast_days=10&timezone=auto`;
+
             try {
                 const res = await fetch(multiUrl);
                 const data = await res.json();
-                const h = data.hourly;
+                const h = data.hourly || {};
+                const times = h.time || [];
                 const idx = [], labels = [];
-                for (let i = 0; i < h.time.length; i += 3) {
+
+                for (let i = 0; i < times.length; i += 3) {
                     idx.push(i);
-                    const d = new Date(h.time[i]);
-                    labels.push(String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':00');
+                    const d = new Date(times[i]);
+                    labels.push(
+                        String(d.getDate()).padStart(2, '0') + '/' +
+                        String(d.getMonth() + 1).padStart(2, '0') + ' ' +
+                        String(d.getHours()).padStart(2, '0') + ':00'
+                    );
                 }
 
+                if (tempChartInstance) tempChartInstance.destroy();
                 tempChartInstance = new Chart(document.getElementById('multiModelChart'), {
                     type: 'line',
                     data: {
                         labels: labels,
-                        datasets: modelsList.map(m => ({
-                            label: m.name,
-                            data: idx.map(i => h['temperature_2m_' + m.key] ? h['temperature_2m_' + m.key][i] : null),
-                            borderColor: m.color, borderWidth: 2.5, pointRadius: 0, tension: 0.3
-                        }))
+                        datasets: modelsList.map(m => {
+                            const series = getSeries(h, 'temperature_2m', m.key);
+                            return {
+                                label: m.name,
+                                data: idx.map(i => series[i] ?? null),
+                                borderColor: m.color,
+                                borderWidth: 2.5,
+                                pointRadius: 0,
+                                tension: 0.3
+                            };
+                        })
                     },
                     options: {
-                        responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
                         plugins: { legend: { labels: { color: '#fff', font: { weight: 'bold', size: 11 } } } },
                         scales: {
                             x: { ticks: { color: '#94a3b8', maxTicksLimit: 12, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                            y: { ticks: { color: '#e2e8f0', callback: v => v + '°C' }, grid: { color: ctx => ctx.tick.value === 0 ? 'rgba(56, 189, 248, 0.9)' : 'rgba(255,255,255,0.08)', lineWidth: ctx => ctx.tick.value === 0 ? 2 : 1 } }
+                            y: {
+                                ticks: { color: '#e2e8f0', callback: v => v + '°C' },
+                                grid: {
+                                    color: ctx => ctx.tick.value === 0 ? 'rgba(56, 189, 248, 0.9)' : 'rgba(255,255,255,0.08)',
+                                    lineWidth: ctx => ctx.tick.value === 0 ? 2 : 1
+                                }
+                            }
                         }
                     }
                 });
 
+                if (precipChartInstance) precipChartInstance.destroy();
                 precipChartInstance = new Chart(document.getElementById('multiPrecipChart'), {
                     type: 'line',
                     data: {
                         labels: labels,
-                        datasets: modelsList.map(m => ({
-                            label: m.name,
-                            data: idx.map(i => h['precipitation_' + m.key] ? h['precipitation_' + m.key][i] : null),
-                            borderColor: m.color, backgroundColor: m.color + '25', borderWidth: 2, pointRadius: 0, fill: true, tension: 0.2
-                        }))
+                        datasets: modelsList.map(m => {
+                            const series = getSeries(h, 'precipitation', m.key);
+                            return {
+                                label: m.name,
+                                data: idx.map(i => series[i] ?? null),
+                                borderColor: m.color,
+                                backgroundColor: m.color + '25',
+                                borderWidth: 2,
+                                pointRadius: 0,
+                                fill: true,
+                                tension: 0.2
+                            };
+                        })
                     },
                     options: {
-                        responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
                         plugins: { legend: { labels: { color: '#fff', font: { weight: 'bold', size: 11 } } } },
                         scales: {
                             x: { ticks: { color: '#94a3b8', maxTicksLimit: 12, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
@@ -147,50 +195,83 @@
                         }
                     }
                 });
-            } catch (e) { console.error(e); }
+            } catch (e) { console.error('Forecast error:', e); }
 
-            const ensUrl = 'https://open-meteo.com' + LAT + '&longitude=' + LON + '&elevation=' + ELEV + '&hourly=temperature_2m&models=gfs_seamless&forecast_days=14&timezone=auto';
+            const ensUrl = `https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${LAT}&longitude=${LON}&elevation=${ELEV}&hourly=temperature_2m&models=gfs_seamless&forecast_days=14&timezone=auto`;
+
             try {
                 const res = await fetch(ensUrl);
                 const data = await res.json();
-                const hourly = data.hourly;
+                const hourly = data.hourly || {};
+                const times = hourly.time || [];
                 const indices = [], labels = [];
-                for (let i = 0; i < hourly.time.length; i += 6) {
+
+                for (let i = 0; i < times.length; i += 6) {
                     indices.push(i);
-                    const d = new Date(hourly.time[i]);
-                    labels.push(String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':00');
+                    const d = new Date(times[i]);
+                    labels.push(
+                        String(d.getDate()).padStart(2, '0') + '/' +
+                        String(d.getMonth() + 1).padStart(2, '0') + ' ' +
+                        String(d.getHours()).padStart(2, '0') + ':00'
+                    );
                 }
+
                 const tempKeys = Object.keys(hourly).filter(k => k.startsWith('temperature_2m'));
                 const colors = ['#38bdf8', '#818cf8', '#c084fc', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#60a5fa'];
+
                 const meanTemp = indices.map(idx => {
                     let sum = 0, count = 0;
-                    tempKeys.forEach(k => { if (hourly[k][idx] !== null) { sum += hourly[k][idx]; count++; } });
+                    tempKeys.forEach(k => {
+                        const val = hourly[k]?.[idx];
+                        if (val !== null && val !== undefined) { sum += val; count++; }
+                    });
                     return count ? +(sum / count).toFixed(1) : null;
                 });
+
                 const tempDatasets = tempKeys.map((key, i) => {
-                    const isControl = key === 'temperature_2m' || key.includes('member00');
+                    const isControl = key === 'temperature_2m' || key.endsWith('_member00') || key.includes('member00');
                     return {
                         label: isControl ? 'Control' : 'Μέλος ' + i,
-                        data: indices.map(idx => hourly[key][idx]),
+                        data: indices.map(idx => hourly[key]?.[idx] ?? null),
                         borderColor: isControl ? '#ffffff' : colors[i % colors.length] + '66',
-                        borderWidth: isControl ? 2.5 : 1, pointRadius: 0, tension: 0.3
+                        borderWidth: isControl ? 2.5 : 1,
+                        pointRadius: 0,
+                        tension: 0.3
                     };
                 });
-                tempDatasets.unshift({ label: 'Μέσος Όρος', data: meanTemp, borderColor: '#ef4444', borderWidth: 3.5, pointRadius: 0, tension: 0.3 });
 
-                new Chart(document.getElementById('tempEnsembleChart'), {
+                tempDatasets.unshift({
+                    label: 'Μέσος Όρος',
+                    data: meanTemp,
+                    borderColor: '#ef4444',
+                    borderWidth: 3.5,
+                    pointRadius: 0,
+                    tension: 0.3
+                });
+
+                if (ensChartInstance) ensChartInstance.destroy();
+                ensChartInstance = new Chart(document.getElementById('tempEnsembleChart'), {
                     type: 'line',
                     data: { labels: labels, datasets: tempDatasets },
                     options: {
-                        responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
                         scales: {
                             x: { ticks: { color: '#94a3b8', maxTicksLimit: 14, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                            y: { ticks: { color: '#e2e8f0', callback: v => v + '°C' }, grid: { color: ctx => ctx.tick.value === 0 ? 'rgba(56, 189, 248, 0.8)' : 'rgba(255,255,255,0.08)', lineWidth: ctx => ctx.tick.value === 0 ? 2 : 1 } }
+                            y: {
+                                ticks: { color: '#e2e8f0', callback: v => v + '°C' },
+                                grid: {
+                                    color: ctx => ctx.tick.value === 0 ? 'rgba(56, 189, 248, 0.8)' : 'rgba(255,255,255,0.08)',
+                                    lineWidth: ctx => ctx.tick.value === 0 ? 2 : 1
+                                }
+                            }
                         }
                     }
                 });
-            } catch (e) { console.error(e); }
+            } catch (e) { console.error('Ensemble error:', e); }
         }
+
         loadAllModels();
     </script>
 </body>
