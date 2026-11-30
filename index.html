@@ -527,7 +527,8 @@
         async function loadAgroData() {
             createAgroBox();
             try {
-                const url = 'https://api.' + '://open-meteo.com';
+                const url = ['https:', '', '://open-meteo.com', 'v1', 'forecast?latitude=39.852131&longitude=21.795313&elevation=1050&current=temperature_2m,relative_humidity_2m,wind_speed_10m,dew_point_2m&hourly=precipitation_probability,soil_temperature_0cm,soil_moisture_0_to_1cm&daily=temperature_2m_min,et0_fao_evapotranspiration&timezone=auto'].join('/');
+
 
                 const res = await fetch(url);
                 const d = await res.json();
