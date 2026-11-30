@@ -4,8 +4,8 @@ import os
 from datetime import datetime, timedelta
 
 # --- ΣΥΝΤΕΤΑΓΜΕΝΕΣ ΓΗΛΟΦΟΥ ---
-LAT = 39.9
-LON = 21.8
+LAT = 39.852131
+LON = 21.795313
 
 def get_direction(degrees):
     directions = ["Β", "ΒΑ", "Α", "ΝΑ", "Ν", "ΝΔ", "Δ", "ΒΔ"]
