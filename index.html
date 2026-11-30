@@ -519,6 +519,57 @@
         updateClock();
         loadData();
         updateMapSpots();
+                function createAgroBox() {
+            const target = Array.from(document.querySelectorAll('div, footer')).find(el => el.textContent.includes('Developed by Achilleas Kotsiras') && el.children.length <= 4);
+            if (!target || document.getElementById('agro-box')) return;
+            target.insertAdjacentHTML('beforebegin', '<div id="agro-box" class="max-w-6xl mx-auto my-6 p-5 md:p-6 rounded-3xl border border-emerald-500/30 shadow-2xl" style="background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);"><div class="flex flex-wrap justify-between items-center gap-2 mb-4"><h2 class="text-sm md:text-lg font-black uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-tractor mr-2"></i> ΑΓΡΟΜΕΤΕΩΡΟΛΟΓΙΚΟ ΔΕΛΤΙΟ ΓΗΛΟΦΟΥ (1050μ.)</h2><span class="text-[11px] font-bold text-slate-400 uppercase">Αυτόματη εκτίμηση καλλιεργειών</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-slate-900/90 p-4 rounded-2xl border border-white/10"><div class="text-xs font-black text-slate-400 uppercase mb-1"><i class="fa-solid fa-spray-can-sparkles text-sky-400 mr-1"></i> ΨΕΚΑΣΜΟΣ / ΡΑΝΤΙΣΜΑ</div><div id="agro-spray" class="text-lg font-black text-white">Φόρτωση...</div><div id="agro-spray-sub" class="text-[11px] text-slate-400 mt-1">Έλεγχος ανέμου & βροχής</div></div><div class="bg-slate-900/90 p-4 rounded-2xl border border-white/10"><div class="text-xs font-black text-slate-400 uppercase mb-1"><i class="fa-solid fa-icicles text-cyan-400 mr-1"></i> ΚΙΝΔΥΝΟΣ ΠΑΓΕΤΟΥ (24Ω)</div><div id="agro-frost" class="text-lg font-black text-white">Φόρτωση...</div><div id="agro-frost-sub" class="text-[11px] text-slate-400 mt-1">Ελάχιστη & σημείο δρόσου</div></div><div class="bg-slate-900/90 p-4 rounded-2xl border border-white/10"><div class="text-xs font-black text-slate-400 uppercase mb-1"><i class="fa-solid fa-seedling text-emerald-400 mr-1"></i> ΕΔΑΦΟΣ (0-7 ΕΚ.)</div><div id="agro-soil" class="text-lg font-black text-emerald-300">--°C / --%</div><div class="text-[11px] text-slate-400 mt-1">Θερμοκρασία & υγρασία χώματος</div></div><div class="bg-slate-900/90 p-4 rounded-2xl border border-white/10"><div class="text-xs font-black text-slate-400 uppercase mb-1"><i class="fa-solid fa-droplet text-amber-400 mr-1"></i> ΕΞΑΤΜΙΣΗ (ET0)</div><div id="agro-et0" class="text-lg font-black text-amber-300">-- mm</div><div class="text-[11px] text-slate-400 mt-1">Ημερήσια απώλεια νερού</div></div></div></div>');
+        }
+        async function loadAgroData() {
+            createAgroBox();
+            try {
+                const url = 'https://open-meteo.com';
+                const res = await fetch(url);
+                const d = await res.json();
+                const nowIdx = new Date().getHours();
+                const wind = d.current.wind_speed_10m;
+                const hum = d.current.relative_humidity_2m;
+                const maxRainProb = Math.max(...d.hourly.precipitation_probability.slice(nowIdx, nowIdx + 6));
+                const sprayEl = document.getElementById('agro-spray');
+                const spraySub = document.getElementById('agro-spray-sub');
+                if (maxRainProb >= 40 || wind > 22) {
+                    sprayEl.innerText = 'ΑΠΑΓΟΡΕΥΕΤΑΙ';
+                    sprayEl.className = 'text-lg font-black text-red-400';
+                    spraySub.innerText = maxRainProb >= 40 ? 'Βροχή/Χιόνι (' + maxRainProb + '%)' : 'Δυνατός άνεμος (' + Math.round(wind) + ' km/h)';
+                } else if (wind > 14 || hum < 40 || hum > 88) {
+                    sprayEl.innerText = 'ΜΕ ΠΡΟΣΟΧΗ';
+                    sprayEl.className = 'text-lg font-black text-amber-400';
+                    spraySub.innerText = 'Άνεμος ' + Math.round(wind) + ' km/h • Υγρασία ' + hum + '%';
+                } else {
+                    sprayEl.innerText = 'ΕΠΙΤΡΕΠΕΤΑΙ';
+                    sprayEl.className = 'text-lg font-black text-emerald-400';
+                    spraySub.innerText = 'Ιδανικές συνθήκες (' + Math.round(wind) + ' km/h)';
+                }
+                const minT = d.daily.temperature_2m_min;
+                const dew = d.current.dew_point_2m;
+                const frostEl = document.getElementById('agro-frost');
+                if (minT <= 0) {
+                    frostEl.innerText = 'ΥΨΗΛΟΣ (ΠΑΓΕΤΟΣ)';
+                    frostEl.className = 'text-lg font-black text-red-400';
+                } else if (minT <= 3 || dew <= 0) {
+                    frostEl.innerText = 'ΜΕΤΡΙΟΣ (ΠΑΧΝΗ)';
+                    frostEl.className = 'text-lg font-black text-amber-400';
+                } else {
+                    frostEl.innerText = 'ΧΑΜΗΛΟΣ';
+                    frostEl.className = 'text-lg font-black text-emerald-400';
+                }
+                document.getElementById('agro-frost-sub').innerText = 'Ελάχιστη ' + minT + '°C • Σημ. Δρόσου ' + dew + '°C';
+                document.getElementById('agro-soil').innerText = d.hourly.soil_temperature_0cm[nowIdx] + '°C / ' + Math.round(d.hourly.soil_moisture_0_to_1cm[nowIdx] * 100) + '%';
+                document.getElementById('agro-et0').innerText = d.daily.et0_fao_evapotranspiration + ' mm';
+            } catch (e) { console.error(e); }
+        }
+        loadAgroData();
+        setInterval(loadAgroData, 1800000);
+
     </script>
 </body>
 </html>
