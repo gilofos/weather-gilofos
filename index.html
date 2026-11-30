@@ -551,7 +551,7 @@
                     sprayEl.className = 'text-lg font-black text-emerald-400';
                     spraySub.innerText = 'Ιδανικές συνθήκες (' + Math.round(wind) + ' km/h)';
                 }
-                const minT = d.daily.temperature_2m_min;
+                const minT = d.daily.temperature_2m_min[0];
                 const dew = d.current.dew_point_2m;
                 const frostEl = document.getElementById('agro-frost');
                 if (minT <= 0) {
@@ -566,7 +566,7 @@
                 }
                 document.getElementById('agro-frost-sub').innerText = 'Ελάχιστη ' + minT + '°C • Σημ. Δρόσου ' + dew + '°C';
                 document.getElementById('agro-soil').innerText = d.hourly.soil_temperature_0cm[nowIdx] + '°C / ' + Math.round(d.hourly.soil_moisture_0_to_1cm[nowIdx] * 100) + '%';
-                document.getElementById('agro-et0').innerText = d.daily.et0_fao_evapotranspiration + ' mm';
+                document.getElementById('agro-et0').innerText = d.daily.et0_fao_evapotranspiration [0]+ ' mm';
             } catch (e) { console.error(e); }
         }
         loadAgroData();
