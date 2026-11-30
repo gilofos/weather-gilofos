@@ -20,7 +20,6 @@
 <body class="p-2 md:p-4 min-h-screen">
     <div class="max-w-6xl mx-auto space-y-3">
 
-        <!-- ΕΠΙΚΕΦΑΛΙΔΑ -->
         <div class="panel px-4 py-3 flex flex-wrap items-center justify-between gap-2">
             <div>
                 <h1 class="text-base md:text-xl font-black tracking-wide uppercase">
@@ -33,11 +32,10 @@
             </a>
         </div>
 
-        <!-- ΚΥΡΙΟ ΔΙΑΓΡΑΜΜΑ -->
         <div class="panel p-3 md:p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div id="chartTitle" class="text-xs md:text-sm font-black uppercase tracking-wider text-amber-300">
-                    850 hPa · 500 hPa · ΥΕΤΟΣ (mm)
+                    ΘΕΡΜΟΚΡΑΣΙΑ 1050μ · ΥΕΤΟΣ (mm)
                 </div>
                 <div id="chartMeta" class="text-[11px] text-slate-400 font-semibold"></div>
             </div>
@@ -46,7 +44,6 @@
             </div>
         </div>
 
-        <!-- ΚΟΝΣΟΛΑ ΕΠΙΛΟΓΩΝ ΑΠΟ ΚΑΤΩ -->
         <div class="panel p-3 md:p-4 space-y-3">
             <div class="flex flex-wrap items-center gap-1.5" id="modelBar">
                 <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mr-1">Μοντέλο:</span>
@@ -59,8 +56,8 @@
 
             <div class="flex flex-wrap items-center gap-1.5" id="viewBar">
                 <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mr-1">Προβολή:</span>
-                <button data-view="atm_precip" onclick="setView('atm_precip')" class="view-btn active text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900">850 &amp; 500 hPa + Υετός</button>
-                <button data-view="temp_2m" onclick="setView('temp_2m')" class="view-btn text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900">Θερμοκρασία 1050μ</button>
+                <button data-view="temp_precip" onclick="setView('temp_precip')" class="view-btn active text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900">Θερμοκρασία 1050μ &amp; Υετός</button>
+                <button data-view="atm_levels" onclick="setView('atm_levels')" class="view-btn text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900">850 &amp; 500 hPa</button>
                 <button data-view="iso0" onclick="setView('iso0')" class="view-btn text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900">Υψόμετρο 0°C (Iso 0)</button>
             </div>
         </div>
@@ -85,11 +82,13 @@
         };
 
         let currentModel = 'ecmwf_ifs025';
-        let currentView = 'atm_precip';
-        let rawHourly = null;
+        let currentView = 'temp_precip';
+        let surfaceHourly = {};
+        let atmHourly = {};
         let chartInstance = null;
 
         function pickSeries(hourly, baseKey, modelKey) {
+            if (!hourly) return [];
             if (Array.isArray(hourly[`${baseKey}_${modelKey}`])) return hourly[`${baseKey}_${modelKey}`];
             if (Array.isArray(hourly[baseKey])) return hourly[baseKey];
             return [];
@@ -100,7 +99,7 @@
             document.querySelectorAll('#modelBar .ctrl-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.model === modelKey);
             });
-            renderDiagram();
+            loadModelData(modelKey);
         }
 
         function setView(viewKey) {
@@ -112,9 +111,9 @@
         }
 
         function renderDiagram() {
-            if (!rawHourly || !Array.isArray(rawHourly.time)) return;
+            const times = surfaceHourly.time || atmHourly.time || [];
+            if (!times.length) return;
 
-            const times = rawHourly.time;
             const indices = [];
             const labels = [];
 
@@ -128,11 +127,11 @@
                 );
             }
 
-            const t850 = pickSeries(rawHourly, 'temperature_850hPa', currentModel);
-            const t500 = pickSeries(rawHourly, 'temperature_500hPa', currentModel);
-            const t2m  = pickSeries(rawHourly, 'temperature_2m', currentModel);
-            const prec = pickSeries(rawHourly, 'precipitation', currentModel);
-            const iso0 = pickSeries(rawHourly, 'freezing_level_height', currentModel);
+            const t2m  = pickSeries(surfaceHourly, 'temperature_2m', currentModel);
+            const prec = pickSeries(surfaceHourly, 'precipitation', currentModel);
+            const iso0 = pickSeries(surfaceHourly, 'freezing_level_height', currentModel);
+            const t850 = pickSeries(atmHourly, 'temperature_850hPa', currentModel);
+            const t500 = pickSeries(atmHourly, 'temperature_500hPa', currentModel);
 
             const mName = MODEL_LABELS[currentModel] || currentModel;
             document.getElementById('chartMeta').textContent = `Μοντέλο: ${mName} · Βήμα 3h`;
@@ -140,22 +139,13 @@
             let datasets = [];
             let scales = {};
 
-            if (currentView === 'atm_precip') {
-                document.getElementById('chartTitle').textContent = `${mName} — 850 hPa · 500 hPa · ΥΕΤΟΣ (mm)`;
+            if (currentView === 'temp_precip') {
+                document.getElementById('chartTitle').textContent = `${mName} — ΘΕΡΜΟΚΡΑΣΙΑ 1050μ & ΥΕΤΟΣ (mm)`;
                 datasets = [
                     {
-                        label: 'T 850 hPa (°C)',
-                        data: indices.map(i => t850[i] ?? null),
-                        borderColor: '#f97316',
-                        borderWidth: 2.5,
-                        pointRadius: 0,
-                        tension: 0.25,
-                        yAxisID: 'yTemp'
-                    },
-                    {
-                        label: 'T 500 hPa (°C)',
-                        data: indices.map(i => t500[i] ?? null),
-                        borderColor: '#c084fc',
+                        label: 'Θερμοκρασία 1050μ (°C)',
+                        data: indices.map(i => t2m[i] ?? null),
+                        borderColor: '#facc15',
                         borderWidth: 2.5,
                         pointRadius: 0,
                         tension: 0.25,
@@ -177,7 +167,7 @@
                         type: 'linear',
                         position: 'left',
                         ticks: { color: '#e2e8f0', callback: v => v + '°C' },
-                        grid: { color: ctx => ctx.tick.value === 0 ? 'rgba(248,113,113,0.75)' : 'rgba(255,255,255,0.08)' }
+                        grid: { color: ctx => ctx.tick.value === 0 ? 'rgba(56,189,248,0.85)' : 'rgba(255,255,255,0.08)' }
                     },
                     yPrec: {
                         type: 'linear',
@@ -187,26 +177,31 @@
                         grid: { drawOnChartArea: false }
                     }
                 };
-            } else if (currentView === 'temp_2m') {
-                document.getElementById('chartTitle').textContent = `${mName} — ΘΕΡΜΟΚΡΑΣΙΑ ΕΠΙΦΑΝΕΙΑΣ (1050μ)`;
+            } else if (currentView === 'atm_levels') {
+                document.getElementById('chartTitle').textContent = `${mName} — ΑΤΜΟΣΦΑΙΡΑ (850 hPa & 500 hPa)`;
                 datasets = [
                     {
-                        label: 'Θερμοκρασία 1050μ (°C)',
-                        data: indices.map(i => t2m[i] ?? null),
-                        borderColor: '#facc15',
-                        backgroundColor: 'rgba(250, 204, 21, 0.12)',
-                        fill: true,
+                        label: 'T 850 hPa (°C)',
+                        data: indices.map(i => t850[i] ?? null),
+                        borderColor: '#f97316',
                         borderWidth: 2.5,
                         pointRadius: 0,
-                        tension: 0.25,
-                        yAxisID: 'y'
+                        tension: 0.25
+                    },
+                    {
+                        label: 'T 500 hPa (°C)',
+                        data: indices.map(i => t500[i] ?? null),
+                        borderColor: '#c084fc',
+                        borderWidth: 2.5,
+                        pointRadius: 0,
+                        tension: 0.25
                     }
                 ];
                 scales = {
                     x: { ticks: { color: '#94a3b8', maxTicksLimit: 14, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
                     y: {
                         ticks: { color: '#e2e8f0', callback: v => v + '°C' },
-                        grid: { color: ctx => ctx.tick.value === 0 ? 'rgba(56,189,248,0.85)' : 'rgba(255,255,255,0.08)' }
+                        grid: { color: ctx => ctx.tick.value === 0 ? 'rgba(248,113,113,0.75)' : 'rgba(255,255,255,0.08)' }
                     }
                 };
             } else {
@@ -218,8 +213,7 @@
                         borderColor: '#38bdf8',
                         borderWidth: 2.5,
                         pointRadius: 0,
-                        tension: 0.25,
-                        yAxisID: 'y'
+                        tension: 0.25
                     },
                     {
                         label: 'Υψόμετρο Γήλοφου (1050m)',
@@ -227,8 +221,7 @@
                         borderColor: '#f43f5e',
                         borderDash: [6, 6],
                         borderWidth: 2,
-                        pointRadius: 0,
-                        yAxisID: 'y'
+                        pointRadius: 0
                     }
                 ];
                 scales = {
@@ -257,21 +250,33 @@
             });
         }
 
-        async function initPage() {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&elevation=${ELEV}&hourly=temperature_2m,precipitation,freezing_level_height,temperature_850hPa,temperature_500hPa&models=ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless,icon_seamless,gem_seamless&forecast_days=10&timezone=auto`;
-            try {
-                const res = await fetch(url);
-                const data = await res.json();
-                rawHourly = data.hourly || {};
-                document.getElementById('statusLine').textContent = 'Ενεργό: Δεδομένα συντεταγμένων Γήλοφου (1050μ) · 10 ημέρες';
+        async function loadModelData(modelKey) {
+            document.getElementById('statusLine').textContent = `Φόρτωση δεδομένων (${MODEL_LABELS[modelKey] || modelKey})...`;
+
+            const surfUrl = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&elevation=${ELEV}&hourly=temperature_2m,precipitation,freezing_level_height&models=${modelKey}&forecast_days=10&timezone=auto`;
+            const atmUrl  = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=temperature_850hPa,temperature_500hPa&models=${modelKey}&forecast_days=10&timezone=auto`;
+
+            const [surfRes, atmRes] = await Promise.allSettled([fetch(surfUrl), fetch(atmUrl)]);
+
+            if (surfRes.status === 'fulfilled' && surfRes.value.ok) {
+                const sJson = await surfRes.value.json();
+                if (sJson.hourly) surfaceHourly = sJson.hourly;
+            }
+
+            if (atmRes.status === 'fulfilled' && atmRes.value.ok) {
+                const aJson = await atmRes.value.json();
+                if (aJson.hourly) atmHourly = aJson.hourly;
+            }
+
+            if ((surfaceHourly.time && surfaceHourly.time.length) || (atmHourly.time && atmHourly.time.length)) {
+                document.getElementById('statusLine').textContent = 'Ενεργό: Γήλοφος 1050μ · 10 ημέρες';
                 renderDiagram();
-            } catch (err) {
-                console.error(err);
-                document.getElementById('statusLine').textContent = 'Σφάλμα φόρτωσης δεδομένων από την υπηρεσία πρόγνωσης.';
+            } else {
+                document.getElementById('statusLine').textContent = 'Δεν επέστρεψε δεδομένα το API για αυτό το μοντέλο.';
             }
         }
 
-        initPage();
+        loadModelData(currentModel);
     </script>
 </body>
 </html>
