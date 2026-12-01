@@ -478,7 +478,8 @@
                 return female ? toFemale(clean) : clean.replace(',', ' κόμμα ');
             };
 
-            const t = getVal(/(-?\d+[\.,]\d+|\d+)\s*°/, true);
+                       const tRaw = getVal(/(-?\d+[\.,]\d+|-?\d+)\s*°/, true);
+            const t = String(tRaw).startsWith('-') ? 'μείον ' + String(tRaw).slice(1) : tRaw;
             const h = getVal(/(\d+)\s*%/);
             const w = getVal(/(\d+[\.,]\d+|\d+)\s*(km\/h|χλμ)/i);
             const p = getVal(/(\d{4}[\.,]\d+|\d{4})\s*(hPa|mb)/i);
@@ -495,7 +496,7 @@
             msg.lang = 'el-GR';
             msg.rate = 0.85;
 
-                       const startSpeaking = () => {
+            const startSpeaking = () => {
                 const voices = window.speechSynthesis.getVoices();
                 const greekVoice = voices.find(v => v.lang.includes('el'));
                 if (greekVoice) msg.voice = greekVoice;
@@ -507,7 +508,7 @@
                         msg2.rate = 0.85;
                         if (greekVoice) msg2.voice = greekVoice;
                         window.speechSynthesis.speak(msg2);
-                    }, 800);
+                    }, 100);
                 };
 
                 setTimeout(() => { window.speechSynthesis.speak(msg); }, 600);
