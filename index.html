@@ -526,19 +526,25 @@
         }
         async function loadAgroData() {
             createAgroBox();
-            try {
+                        try {
                 const url = 'https://api.' + 'open-meteo.com' + '/v1/forecast?latitude=39.852131&longitude=21.795313&elevation=1050&current=temperature_2m,relative_humidity_2m,wind_speed_10m,dew_point_2m&hourly=precipitation_probability,soil_temperature_0cm,soil_moisture_0_to_1cm&daily=temperature_2m_min,et0_fao_evapotranspiration&timezone=auto';
-
 
                 const res = await fetch(url);
                 const d = await res.json();
                 const nowIdx = new Date().getHours();
+                const currentMonth = new Date().getMonth(); // 0=Ιαν, 1=Φεβ, 11=Δεκ
+                const temp = d.current.temperature_2m;
                 const wind = d.current.wind_speed_10m;
                 const hum = d.current.relative_humidity_2m;
                 const maxRainProb = Math.max(...d.hourly.precipitation_probability.slice(nowIdx, nowIdx + 6));
                 const sprayEl = document.getElementById('agro-spray');
                 const spraySub = document.getElementById('agro-spray-sub');
-                if (maxRainProb >= 40 || wind > 22) {
+
+                if (currentMonth === 11 || currentMonth === 0 || currentMonth === 1 || temp < 5) {
+                    sprayEl.innerText = 'ΕΚΤΟΣ ΕΠΟΧΗΣ';
+                    sprayEl.className = 'text-lg font-black text-slate-400';
+                    spraySub.innerText = 'Χειμερινή περίοδος • Θερμ. ' + temp + '°C';
+                } else if (maxRainProb >= 40 || wind > 22) {
                     sprayEl.innerText = 'ΑΠΑΓΟΡΕΥΕΤΑΙ';
                     sprayEl.className = 'text-lg font-black text-red-400';
                     spraySub.innerText = maxRainProb >= 40 ? 'Βροχή/Χιόνι (' + maxRainProb + '%)' : 'Δυνατός άνεμος (' + Math.round(wind) + ' km/h)';
@@ -551,6 +557,7 @@
                     sprayEl.className = 'text-lg font-black text-emerald-400';
                     spraySub.innerText = 'Ιδανικές συνθήκες (' + Math.round(wind) + ' km/h)';
                 }
+
                 const minT = d.daily.temperature_2m_min[0];
                 const dew = d.current.dew_point_2m;
                 const frostEl = document.getElementById('agro-frost');
@@ -566,7 +573,20 @@
                 }
                 document.getElementById('agro-frost-sub').innerText = 'Ελάχιστη ' + minT + '°C • Σημ. Δρόσου ' + dew + '°C';
                 document.getElementById('agro-soil').innerText = d.hourly.soil_temperature_0cm[nowIdx] + '°C / ' + Math.round(d.hourly.soil_moisture_0_to_1cm[nowIdx] * 100) + '%';
-                document.getElementById('agro-et0').innerText = d.daily.et0_fao_evapotranspiration [0]+ ' mm';
+
+                const et0 = d.daily.et0_fao_evapotranspiration[0];
+                const liters = Math.round(et0 * 1000);
+                const et0El = document.getElementById('agro-et0');
+                et0El.innerText = et0 + ' mm';
+                
+                let et0Sub = et0El.nextElementSibling;
+                if (et0Sub) {
+                    let waterAdvice = 'Όχι πότισμα';
+                    if (et0 >= 5.5) waterAdvice = 'Άμεσο πότισμα';
+                    else if (et0 >= 3.5) waterAdvice = 'Θέλει πότισμα';
+                    else if (et0 >= 1.5) waterAdvice = 'Κανονική απώλεια';
+                    et0Sub.innerText = '~' + liters + ' λτ/στρέμμα • ' + waterAdvice;
+                }
             } catch (e) { console.error(e); }
         }
         loadAgroData();
@@ -575,3 +595,4 @@
     </script>
 </body>
 </html>
+
