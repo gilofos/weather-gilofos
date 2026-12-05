@@ -537,42 +537,66 @@
             if (!target || document.getElementById('agro-box')) return;
             target.insertAdjacentHTML('beforebegin', '<div id="agro-box" class="max-w-6xl mx-auto my-6 p-5 md:p-6 rounded-3xl border border-emerald-500/30 shadow-2xl" style="background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);"><div class="flex flex-wrap justify-between items-center gap-2 mb-4"><h2 class="text-sm md:text-lg font-black uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-tractor mr-2"></i> ΑΓΡΟΜΕΤΕΩΡΟΛΟΓΙΚΟ ΔΕΛΤΙΟ ΓΗΛΟΦΟΥ (1050μ.)</h2><span class="text-[11px] font-bold text-slate-400 uppercase">Αυτόματη εκτίμηση καλλιεργειών</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-slate-900/90 p-4 rounded-2xl border border-white/10"><div class="text-xs font-black text-slate-400 uppercase mb-1"><i class="fa-solid fa-spray-can-sparkles text-sky-400 mr-1"></i> ΨΕΚΑΣΜΟΣ / ΡΑΝΤΙΣΜΑ</div><div id="agro-spray" class="text-lg font-black text-white">Φόρτωση...</div><div id="agro-spray-sub" class="text-[11px] text-slate-400 mt-1">Έλεγχος ανέμου & βροχής</div></div><div class="bg-slate-900/90 p-4 rounded-2xl border border-white/10"><div class="text-xs font-black text-slate-400 uppercase mb-1"><i class="fa-solid fa-icicles text-cyan-400 mr-1"></i> ΚΙΝΔΥΝΟΣ ΠΑΓΕΤΟΥ (24Ω)</div><div id="agro-frost" class="text-lg font-black text-white">Φόρτωση...</div><div id="agro-frost-sub" class="text-[11px] text-slate-400 mt-1">Ελάχιστη & σημείο δρόσου</div></div><div class="bg-slate-900/90 p-4 rounded-2xl border border-white/10"><div class="text-xs font-black text-slate-400 uppercase mb-1"><i class="fa-solid fa-seedling text-emerald-400 mr-1"></i> ΕΔΑΦΟΣ (0-7 ΕΚ.)</div><div id="agro-soil" class="text-lg font-black text-emerald-300">--°C / --%</div><div class="text-[11px] text-slate-400 mt-1">Θερμοκρασία & υγρασία χώματος</div></div><div class="bg-slate-900/90 p-4 rounded-2xl border border-white/10"><div class="text-xs font-black text-slate-400 uppercase mb-1"><i class="fa-solid fa-droplet text-amber-400 mr-1"></i> ΕΞΑΤΜΙΣΗ (ET0)</div><div id="agro-et0" class="text-lg font-black text-amber-300">-- mm</div><div class="text-[11px] text-slate-400 mt-1">Ημερήσια απώλεια νερού</div></div></div></div>');
         }
-        async function loadAgroData() {
+                async function loadAgroData() {
             createAgroBox();
-                        try {
-                const url = 'https://api.' + 'open-meteo.com' + '/v1/forecast?latitude=39.852131&longitude=21.795313&elevation=1050&current=temperature_2m,relative_humidity_2m,wind_speed_10m,dew_point_2m&hourly=precipitation_probability,soil_temperature_0cm,soil_moisture_0_to_1cm&daily=temperature_2m_min,et0_fao_evapotranspiration&timezone=auto';
-
+            try {
+                const url = 'https://open-meteo.com';
                 const res = await fetch(url);
                 const d = await res.json();
-                const nowIdx = new Date().getHours();
-                const currentMonth = new Date().getMonth(); // 0=Ιαν, 1=Φεβ, 11=Δεκ
+
+                const todayIdx = 7;
+                const nowHourIdx = (7 * 24) + new Date().getHours();
+
                 const temp = d.current.temperature_2m;
-                const wind = d.current.wind_speed_10m;
                 const hum = d.current.relative_humidity_2m;
-                const maxRainProb = Math.max(...d.hourly.precipitation_probability.slice(nowIdx, nowIdx + 6));
+                const wind = d.current.wind_speed_10m;
+                const dew = d.current.dew_point_2m;
+                const snowDepth = d.current.snow_depth || 0;
+
+                // 1. ΜΝΗΜΗ ΧΙΟΝΙΟΥ 7 ΗΜΕΡΩΝ
+                const past7Snow = d.daily.snowfall_sum.slice(0, 8).reduce((a, b) => a + (b || 0), 0);
+                const maxPastTemp = Math.max(...d.daily.temperature_2m_max.slice(0, 8));
+                const hasSnowCover = (snowDepth > 0.01) || (past7Snow > 3 && maxPastTemp <= 9.5);
+
+                // Βροχή τελευταίου 3ημέρου
+                const rain3Days = d.daily.precipitation_sum.slice(5, 8).reduce((a, b) => a + (b || 0), 0);
+                const maxRainProb = Math.max(...d.hourly.precipitation_probability.slice(nowHourIdx, nowHourIdx + 6));
+
+                // 1η ΚΑΡΤΑ: ΨΕΚΑΣΜΟΣ / ΡΑΝΤΙΣΜΑ (Καπνά & Πατάτες)
                 const sprayEl = document.getElementById('agro-spray');
                 const spraySub = document.getElementById('agro-spray-sub');
-
-                if (currentMonth === 11 || currentMonth === 0 || currentMonth === 1 || temp < 5) {
+                if (hasSnowCover) {
+                    sprayEl.innerText = 'ΑΔΥΝΑΤΟΣ (ΧΙΟΝΙ)';
+                    sprayEl.className = 'text-lg font-black text-cyan-300';
+                    spraySub.innerText = 'Χιονοκάλυψη στα 1050μ.';
+                } else if (temp < 8) {
                     sprayEl.innerText = 'ΕΚΤΟΣ ΕΠΟΧΗΣ';
                     sprayEl.className = 'text-lg font-black text-slate-400';
-                    spraySub.innerText = 'Χειμερινή περίοδος • Θερμ. ' + temp + '°C';
-                } else if (maxRainProb >= 40 || wind > 22) {
-                    sprayEl.innerText = 'ΑΠΑΓΟΡΕΥΕΤΑΙ';
+                    spraySub.innerText = 'Χαμηλή θερμοκρασία (' + temp + '°C)';
+                } else if (wind > 15) {
+                    sprayEl.innerText = 'ΑΚΑΤΑΛΛΗΛΟΣ (ΑΝΕΜΟΣ)';
                     sprayEl.className = 'text-lg font-black text-red-400';
-                    spraySub.innerText = maxRainProb >= 40 ? 'Βροχή/Χιόνι (' + maxRainProb + '%)' : 'Δυνατός άνεμος (' + Math.round(wind) + ' km/h)';
-                } else if (wind > 14 || hum < 40 || hum > 88) {
-                    sprayEl.innerText = 'ΜΕ ΠΡΟΣΟΧΗ';
+                    spraySub.innerText = 'Δυνατός άνεμος (' + Math.round(wind) + ' km/h)';
+                } else if (temp > 28) {
+                    sprayEl.innerText = 'ΑΚΑΤΑΛΛΗΛΟΣ';
+                    sprayEl.className = 'text-lg font-black text-red-400';
+                    spraySub.innerText = 'Κίνδυνος εγκαυμάτων (' + temp + '°C)';
+                } else if (maxRainProb >= 40) {
+                    sprayEl.innerText = 'ΑΚΑΤΑΛΛΗΛΟΣ (ΒΡΟΧΗ)';
+                    sprayEl.className = 'text-lg font-black text-red-400';
+                    spraySub.innerText = 'Πιθανότητα βροχής ' + maxRainProb + '%';
+                } else if (hum > 80 || rain3Days >= 5) {
+                    sprayEl.innerText = 'ΠΡΟΛΗΠΤΙΚΟΣ (ΜΥΚΗΤΕΣ)';
                     sprayEl.className = 'text-lg font-black text-amber-400';
-                    spraySub.innerText = 'Άνεμος ' + Math.round(wind) + ' km/h • Υγρασία ' + hum + '%';
+                    spraySub.innerText = 'Περονόσπορος πατάτας/καπνού • Υγρ. ' + hum + '%';
                 } else {
-                    sprayEl.innerText = 'ΕΠΙΤΡΕΠΕΤΑΙ';
+                    sprayEl.innerText = 'ΚΑΤΑΛΛΗΛΟΣ';
                     sprayEl.className = 'text-lg font-black text-emerald-400';
-                    spraySub.innerText = 'Ιδανικές συνθήκες (' + Math.round(wind) + ' km/h)';
+                    spraySub.innerText = 'Ιδανικό παράθυρο (' + Math.round(wind) + ' km/h)';
                 }
 
-                const minT = d.daily.temperature_2m_min[0];
-                const dew = d.current.dew_point_2m;
+                // 2η ΚΑΡΤΑ: ΚΙΝΔΥΝΟΣ ΠΑΓΕΤΟΥ (24Ω)
+                const minT = d.daily.temperature_2m_min[todayIdx];
                 const frostEl = document.getElementById('agro-frost');
                 if (minT <= 0) {
                     frostEl.innerText = 'ΥΨΗΛΟΣ (ΠΑΓΕΤΟΣ)';
@@ -585,25 +609,50 @@
                     frostEl.className = 'text-lg font-black text-emerald-400';
                 }
                 document.getElementById('agro-frost-sub').innerText = 'Ελάχιστη ' + minT + '°C • Σημ. Δρόσου ' + dew + '°C';
-                document.getElementById('agro-soil').innerText = d.hourly.soil_temperature_0cm[nowIdx] + '°C / ' + Math.round(d.hourly.soil_moisture_0_to_1cm[nowIdx] * 100) + '%';
 
-                const et0 = d.daily.et0_fao_evapotranspiration[0];
-                const liters = Math.round(et0 * 1000);
+                // 3η ΚΑΡΤΑ: ΕΔΑΦΟΣ (0-7 ΕΚ.)
+                const soilEl = document.getElementById('agro-soil');
+                const soilSub = soilEl.nextElementSibling;
+                const rawSoilT = d.hourly.soil_temperature_0cm[nowHourIdx];
+                const soilM = Math.round((d.hourly.soil_moisture_0_to_1cm[nowHourIdx] || 0) * 100);
+                const month = new Date().getMonth() + 1;
+
+                if (hasSnowCover) {
+                    soilEl.innerText = '0.5°C / ' + soilM + '%';
+                    soilSub.innerText = 'Χιονοκάλυψη (Μόνωση εδάφους)';
+                } else {
+                    soilEl.innerText = rawSoilT + '°C / ' + soilM + '%';
+                    if (soilM > 40) {
+                        soilSub.innerText = 'Λασπωμένο έδαφος (' + soilM + '%)';
+                    } else if (rawSoilT > 11 && month >= 3 && month <= 5) {
+                        soilSub.innerText = 'Έτοιμο για σπορά (' + rawSoilT + '°C)';
+                    } else {
+                        soilSub.innerText = 'Κανονική κατάσταση εδάφους';
+                    }
+                }
+
+                // 4η ΚΑΡΤΑ: ΕΞΑΤΜΙΣΗ (ET0) & ΠΟΤΙΣΜΑ
                 const et0El = document.getElementById('agro-et0');
-                et0El.innerText = et0 + ' mm';
-                
-                let et0Sub = et0El.nextElementSibling;
-                if (et0Sub) {
-                    let waterAdvice = 'Όχι πότισμα';
-                    if (et0 >= 5.5) waterAdvice = 'Άμεσο πότισμα';
-                    else if (et0 >= 3.5) waterAdvice = 'Θέλει πότισμα';
-                    else if (et0 >= 1.5) waterAdvice = 'Κανονική απώλεια';
-                    et0Sub.innerText = '~' + liters + ' λτ/στρέμμα • ' + waterAdvice;
+                const et0Sub = et0El.nextElementSibling;
+                const et0Val = d.daily.et0_fao_evapotranspiration[todayIdx] || 0;
+                const litersPerStremma = Math.round(et0Val * 1000);
+
+                if (hasSnowCover) {
+                    et0El.innerText = '0.00 mm';
+                    et0Sub.innerText = '~0 λτ/στρέμμα • Χιονοκάλυψη (Όχι πότισμα)';
+                } else if (rain3Days >= 10) {
+                    et0El.innerText = et0Val.toFixed(2) + ' mm';
+                    et0Sub.innerText = 'Επαρκής υγρασία (Βροχή 3ημ: ' + rain3Days.toFixed(1) + 'mm)';
+                } else {
+                    et0El.innerText = et0Val.toFixed(2) + ' mm';
+                    const needText = et0Val >= 3.5 ? 'Ανάγκη ποτίσματος' : 'Όχι πότισμα';
+                    et0Sub.innerText = '~' + litersPerStremma + ' λτ/στρέμμα • ' + needText;
                 }
             } catch (e) { console.error(e); }
         }
         loadAgroData();
         setInterval(loadAgroData, 1800000);
+
 
     </script>
 </body>
