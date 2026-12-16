@@ -1,10 +1,10 @@
 {
-    "temperature": 1.7,
+    "temperature": 1.8,
     "temp_max": 4.9,
     "temp_min": -3.6,
     "humidity": 35,
     "pressure": 1009.6,
-    "dew_point": -11.3,
+    "dew_point": -11.2,
     "wind_speed": 0.9,
     "wind_gust": 4.3,
     "wind_dir": 11,
@@ -13,11 +13,11 @@
     "clouds": 0,
     "status": "ΞΑΣΤΕΡΙΑ.ΑΙΘΡΙΟΣ",
     "moon_icon": "moon2.png",
-    "time": "21:30:39",
-    "last_update": "21:30:39",
-    "peak_temp": 1.7,
+    "time": "21:45:51",
+    "last_update": "21:45:51",
+    "peak_temp": 1.8,
     "peak_status": "ΞΑΣΤΕΡΙΑ.ΑΙΘΡΙΟΣ",
-    "feels_like": 1.7,
+    "feels_like": 1.8,
     "wind_info": "Β 0.9 km/h",
     "model_forecast": "ΞΑΣΤΕΡΙΑ.ΑΙΘΡΙΟΣ"
 }
