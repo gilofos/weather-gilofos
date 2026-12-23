@@ -1,10 +1,10 @@
 {
-    "temperature": 4.8,
+    "temperature": 4.7,
     "temp_max": 6.5,
     "temp_min": 4.2,
     "humidity": 99,
     "pressure": 1000.2,
-    "dew_point": 4.6,
+    "dew_point": 4.5,
     "wind_speed": 4.8,
     "wind_gust": 9.7,
     "wind_dir": 56,
@@ -13,11 +13,11 @@
     "clouds": 100,
     "status": "ΒΡΟΧΗ",
     "moon_icon": "moon4.png",
-    "time": "18:45:37",
-    "last_update": "18:45:37",
-    "peak_temp": 4.8,
+    "time": "19:01:12",
+    "last_update": "19:01:12",
+    "peak_temp": 4.7,
     "peak_status": "ΒΡΟΧΗ",
-    "feels_like": 4.8,
+    "feels_like": 4.7,
     "wind_info": "ΒΑ 4.8 km/h",
     "model_forecast": "ΠΡΟΣΟΧΗ: ΦΑΙΝΟΜΕΝΑ ΣΕ ΕΞΕΛΙΞΗ"
 }
