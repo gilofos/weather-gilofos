@@ -5,7 +5,7 @@
     "humidity": 72,
     "pressure": 999.3,
     "dew_point": -5.0,
-    "wind_speed": 6.8,
+    "wind_speed": 7.0,
     "wind_gust": 15.5,
     "wind_dir": 357,
     "wind_text": "357° Β",
@@ -13,11 +13,11 @@
     "clouds": 0,
     "status": "ΞΑΣΤΕΡΙΑ.ΑΙΘΡΙΟΣ",
     "moon_icon": "moon3.png",
-    "time": "04:15:35",
-    "last_update": "04:15:35",
+    "time": "04:30:49",
+    "last_update": "04:30:49",
     "peak_temp": 0.6,
     "peak_status": "ΞΑΣΤΕΡΙΑ.ΑΙΘΡΙΟΣ",
     "feels_like": 0.6,
-    "wind_info": "Β 6.8 km/h",
+    "wind_info": "Β 7.0 km/h",
     "model_forecast": "ΞΑΣΤΕΡΙΑ.ΑΙΘΡΙΟΣ"
 }
